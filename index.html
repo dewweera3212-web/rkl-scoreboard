@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>นับคะแนนแต้ม Run King of Loot Dumb Family</title>
+
+    <!-- Google Fonts: Prompt & Kanit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'Kanit', 'sans-serif'],
+                    },
+                    colors: {
+                        charcoal: '#0e0f12',
+                        silver: '#b8bec9',
+                        lavender: '#8f8ca3',
+                        crimson: '#8b2635',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        :root {
+            --bg-charcoal: #0e0f12;
+            --silver: #b8bec9;
+            --lavender: #8f8ca3;
+            --crimson: #8b2635;
+            --crimson-bright: #e05263;
+        }
+
+        html, body {
+            background-color: var(--bg-charcoal);
+            color: #e6e8ee;
+            font-family: 'Prompt', 'Kanit', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            background: rgba(16, 18, 24, 0.80);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(184, 190, 201, 0.16);
+            box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .grunge-atmosphere {
+            background-image:
+                radial-gradient(circle at 15% 18%, rgba(139, 38, 53, 0.24), transparent 44%),
+                radial-gradient(circle at 84% 78%, rgba(143, 140, 163, 0.16), transparent 48%),
+                radial-gradient(circle at 50% 50%, rgba(20, 22, 28, 0.36), rgba(10, 11, 14, 0.92));
+        }
+
+        .watermark-text {
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            line-height: 0.95;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        @keyframes floatUpFade {
+            0% { opacity: 1; transform: translate(-50%, 0) scale(0.95); }
+            100% { opacity: 0; transform: translate(-50%, -32px) scale(1.22); }
+        }
+        .float-delta {
+            position: absolute;
+            font-weight: 700;
+            font-size: 0.9rem;
+            pointer-events: none;
+            z-index: 30;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+            animation: floatUpFade 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes rowFlashUp {
+            0% { background-color: rgba(16, 185, 129, 0.26); }
+            100% { background-color: transparent; }
+        }
+        @keyframes rowFlashDown {
+            0% { background-color: rgba(224, 82, 99, 0.26); }
+            100% { background-color: transparent; }
+        }
+        .row-flash-up { animation: rowFlashUp 0.9s ease-out; }
+        .row-flash-down { animation: rowFlashDown 0.9s ease-out; }
+
+        .proof-locked-btn:disabled {
+            opacity: 0.34;
+            cursor: not-allowed;
+            filter: grayscale(0.65);
+            transform: none !important;
+        }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(14, 15, 18, 0.85); }
+        ::-webkit-scrollbar-thumb { background: rgba(143, 140, 163, 0.38); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(184, 190, 201, 0.58); }
+    </style>
+</head>
+<body class="min-h-screen relative antialiased selection:bg-[#8b2635]/60 selection:text-white">
+
+    <!-- ==================== DUAL DECORATIVE BACKGROUND LAYER ==================== -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#0e0f12]">
+        <div id="bgLeftPanel" class="absolute inset-y-0 left-0 w-1/2 bg-cover bg-center bg-no-repeat transition-all duration-500 flex items-center justify-center">
+            <div id="watermarkLeft" class="watermark-text text-[13vw] sm:text-[9.5vw] text-[#b8bec9]/[0.045] -rotate-12 whitespace-nowrap">
+                DUMP
+            </div>
+        </div>
+        <div id="bgRightPanel" class="absolute inset-y-0 right-0 w-1/2 bg-cover bg-center bg-no-repeat transition-all duration-500 flex items-center justify-center">
+            <div id="watermarkRight" class="watermark-text text-[7.5vw] sm:text-[5vw] text-[#8f8ca3]/[0.05] rotate-12 text-center">
+                DUMP<br>DON'T CARE
+            </div>
+        </div>
+        <div id="bgOverlayLayer" class="absolute inset-0 transition-all duration-300" style="background-color: rgba(14, 15, 18, 0.68); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);"></div>
+        <div class="absolute inset-0 grunge-atmosphere"></div>
+
+        <!-- Subtle SVG Grunge / Crack Overlay -->
+        <svg class="absolute inset-0 w-full h-full opacity-[0.09] mix-blend-overlay" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 120 L180 190 L270 155 L440 265 L610 210" stroke="#b8bec9" stroke-width="1.2" fill="none" />
+            <path d="M980 40 L840 160 L895 245 L720 390 L645 530" stroke="#8f8ca3" stroke-width="1.1" fill="none" />
+            <path d="M120 760 L290 610 L420 655 L580 510" stroke="#e05263" stroke-width="1" fill="none" />
+            <circle cx="240" cy="210" r="2.2" fill="#b8bec9" />
+            <circle cx="840" cy="160" r="2.5" fill="#e05263" />
+        </svg>
+    </div>
+
+    <!-- ==================== TOAST BANNER ==================== -->
+    <div id="toastBanner" class="fixed top-4 right-4 z-[70] hidden max-w-sm glass-panel rounded-xl px-4 py-3 border border-[#b8bec9]/30 text-xs sm:text-sm text-zinc-100 shadow-2xl flex items-center gap-2.5">
+        <span id="toastDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+        <span id="toastMessage" class="leading-snug"></span>
+    </div>
+
+    <!-- ==================== STRICT BLOCKING IDENTITY GATE ==================== -->
+    <div id="signInModal" role="dialog" aria-modal="true" data-auth-locked="true" class="fixed inset-0 z-[60] flex items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div class="glass-panel w-full max-w-md rounded-2xl p-6 border border-[#8f8ca3]/30 space-y-5">
+            <div class="space-y-1 text-center">
+                <p class="text-[11px] uppercase tracking-[0.22em] text-[#8f8ca3]">Identity Verification Required</p>
+                <h2 class="text-xl font-bold text-zinc-100">ยืนยันตัวตนก่อนเข้าใช้งาน</h2>
+                <p class="text-xs text-[#b8bec9]/80">ต้องยืนยันชื่อผู้ใช้งานก่อนจึงจะเข้าสู่หน้าตารางคะแนนได้ และทุกการกระทำ (บวก/ลบแต้ม เพิ่ม/ลบรายชื่อ รีเซ็ต เปลี่ยนพื้นหลัง) จะถูกบันทึกลง Log ภายใต้ชื่อนี้ทันที</p>
+            </div>
+            <form id="signInForm" class="space-y-3.5" novalidate>
+                <div>
+                    <label for="actorNameInput" class="block text-xs font-medium text-[#b8bec9] mb-1">ชื่อผู้ใช้งาน</label>
+                    <input id="actorNameInput" type="text" required maxlength="50" placeholder="เช่น Dew,Kanompang,omelette" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0e0f12]/90 border border-[#8f8ca3]/30 focus:border-amber-400/70 text-sm text-zinc-100 placeholder-zinc-500 outline-none">
+                    <p id="actorNameError" class="hidden mt-1 text-xs text-[#e05263]">กรุณาระบุชื่อผู้ใช้งานเพื่อยืนยันตัวตนก่อนเข้าใช้งาน</p>
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-zinc-950 font-semibold text-sm shadow-lg transition-all active:scale-[0.99]">
+                    ยืนยันตัวตน
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN APP SHELL ==================== -->
+    <main id="appShell" aria-hidden="true" inert class="relative z-10 hidden w-full max-w-6xl mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-5">
+
+        <!-- Header -->
+        <header class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <!-- Live Status Pill + Firebase Config Button -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <div id="liveStatusBadge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0e0f12]/85 border border-[#8f8ca3]/30 text-xs text-[#b8bec9] backdrop-blur-md">
+                        <span id="liveStatusDot" class="w-2 h-2 rounded-full bg-zinc-400"></span>
+                        <span id="liveStatusText">ออฟไลน์</span>
+                    </div>
+                    <button id="openFirebaseBtn" type="button" class="px-3 py-1.5 rounded-full bg-[#0e0f12]/75 hover:bg-zinc-800/90 border border-[#8f8ca3]/25 text-xs text-[#b8bec9] transition-colors">
+                        ตั้งค่า Firebase
+                    </button>
+                </div>
+
+                <!-- Actor Badge + Background Button -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0e0f12]/80 border border-[#8f8ca3]/25 text-xs text-zinc-200">
+                        <span class="text-[#8f8ca3]">ผู้บันทึก:</span>
+                        <span id="currentActorLabel" class="font-semibold text-amber-300">-</span>
+                        <button id="switchActorBtn" type="button" class="text-[11px] underline text-[#b8bec9] hover:text-white ml-1">เปลี่ยนตัวตน / ออกจากระบบ</button>
+                    </div>
+                    <button id="openBgModalBtn" type="button" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#232631] to-[#8b2635]/80 hover:from-[#2c303e] hover:to-[#a52e40] border border-[#b8bec9]/25 text-zinc-100 text-xs sm:text-sm font-medium transition-all flex items-center gap-2 active:scale-95">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-[#e05263]" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd" />
+                        </svg>
+                        <span>พื้นหลัง (2 รูป)</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="text-center py-1">
+                <h1 class="text-2xl sm:text-4xl font-bold tracking-tight bg-gradient-to-r from-zinc-100 via-[#b8bec9] to-[#e05263] bg-clip-text text-transparent drop-shadow-[0_4px_20px_rgba(0,0,0,0.85)]">
+                    นับคะแนนแต้ม Run King of Loot Dumb Family
+                </h1>
+            </div>
+        </header>
+
+        <!-- ==================== TOP PROOF GATE BAR (MULTI-PLAYER BATCH MODE) ==================== -->
+        <section id="proofGateBar" class="glass-panel rounded-2xl p-4 sm:p-5 border border-[#8b2635]/45 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <span id="proofStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#8b2635]/30 border border-[#e05263]/50 text-[#f3b6be]">
+                        <span class="w-2 h-2 rounded-full bg-[#e05263]"></span>
+                        ยังไม่ได้แนบรูปหลักฐาน (ล็อกปุ่มบวก/ลบแต้ม)
+                    </span>
+                    <span id="batchIdBadge" class="hidden px-2.5 py-1 rounded-full text-[11px] font-mono bg-zinc-900/90 border border-[#8f8ca3]/30 text-amber-300"></span>
+                    <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0e0f12]/80 border border-[#8f8ca3]/25 text-[11px] text-[#b8bec9] cursor-pointer select-none">
+                        <input id="singleUseModeToggle" type="checkbox" class="accent-amber-400 rounded">
+                        <span>โหมด 1 รูป / 1 คน (อัตโนมัติ)</span>
+                    </label>
+                </div>
+                <button id="resetBatchProofBtn" type="button" class="hidden px-3 py-1.5 rounded-lg bg-[#8b2635]/35 hover:bg-[#8b2635]/55 border border-[#e05263]/45 text-xs text-zinc-100 transition-colors">
+                    รีเซ็ตหลักฐาน / จบรอบนี้
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-center">
+                <!-- Controls -->
+                <div class="lg:col-span-7 flex flex-col sm:flex-row gap-2.5">
+                    <label class="flex-1 cursor-pointer flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#0e0f12]/85 hover:bg-zinc-900 border border-dashed border-[#8f8ca3]/45 text-xs sm:text-sm text-[#b8bec9] transition-colors">
+                        <input id="proofFileInput" type="file" accept="image/*" class="hidden">
+                        <span>อัปโหลดรูปหลักฐาน</span>
+                    </label>
+                    <button id="openCameraBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-zinc-800/90 hover:bg-zinc-700 border border-[#8f8ca3]/30 text-xs sm:text-sm text-zinc-100 font-medium transition-colors whitespace-nowrap">
+                        ถ่ายภาพหลักฐาน
+                    </button>
+                    <input id="proofNoteInput" type="text" maxlength="120" placeholder="หมายเหตุประกอบ Log (ไม่บังคับ)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#0e0f12]/85 border border-[#8f8ca3]/30 focus:border-amber-400/70 text-xs sm:text-sm text-zinc-100 placeholder-zinc-500 outline-none">
+                </div>
+
+                <!-- Thumbnail Preview -->
+                <div class="lg:col-span-5 flex items-center justify-start lg:justify-end">
+                    <div id="proofEmptyBox" class="w-full lg:w-auto px-4 py-2.5 rounded-xl bg-[#0e0f12]/60 border border-zinc-800 text-xs text-zinc-400 flex items-center gap-2">
+                        <span class="text-[#e05263] font-bold">!</span>
+                        <span>แนบรูปก่อน 1 รูป เพื่อปลดล็อกปุ่ม -25, -5, +5, +15, +20 และช่องกรอกแต้ม</span>
+                    </div>
+                    <div id="proofPreviewBox" class="hidden items-center gap-3 px-3 py-2 rounded-xl bg-emerald-950/35 border border-emerald-500/40">
+                        <img id="proofPreviewImg" src="" alt="ตัวอย่างรูปหลักฐาน" class="w-14 h-14 rounded-lg object-cover border border-emerald-400/40 cursor-pointer">
+                        <div class="text-xs">
+                            <div id="proofFileMeta" class="font-semibold text-emerald-300">แนบรูปเรียบร้อย</div>
+                            <div id="proofUsageMeta" class="text-[11px] text-zinc-400">โหมดหลายผู้เล่น: ใช้ซ้ำได้จนกว่าจะกดรีเซ็ตหลักฐาน / จบรอบนี้</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SCOREBOARD CONTROLS & TABLE ==================== -->
+        <section class="glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5">
+                <div class="flex flex-1 flex-col sm:flex-row gap-2">
+                    <input id="searchInput" type="text" placeholder="ค้นหารายชื่อหรือทีม..." class="flex-1 max-w-xs px-3.5 py-2 rounded-xl bg-[#0e0f12]/80 border border-[#8f8ca3]/25 focus:border-amber-400/60 text-xs sm:text-sm text-zinc-100 placeholder-zinc-500 outline-none">
+                    <select id="sortSelect" class="px-3 py-2 rounded-xl bg-[#0e0f12]/85 border border-[#8f8ca3]/25 text-xs sm:text-sm text-zinc-200 outline-none cursor-pointer">
+                        <option value="scoreDesc">เรียง: คะแนนมาก → น้อย</option>
+                        <option value="scoreAsc">เรียง: คะแนนน้อย → มาก</option>
+                        <option value="nameAsc">เรียง: ชื่อ ก → ฮ</option>
+                    </select>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 justify-end">
+                    <button id="openAddPlayerModalBtn" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-zinc-950 font-semibold text-xs sm:text-sm transition-all active:scale-95">
+                        + เพิ่มรายชื่อ / ทีม
+                    </button>
+                    <button id="resetAllBtn" type="button" class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-200 text-xs font-medium transition-all">
+                        รีเซ็ตคะแนน
+                    </button>
+                    <button id="clearAllBtn" type="button" class="px-3 py-2 rounded-xl bg-[#8b2635]/25 hover:bg-[#8b2635]/40 border border-[#e05263]/40 text-[#f3b6be] text-xs font-medium transition-all">
+                        ล้างรายชื่อ
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs text-[#b8bec9]">
+                <span id="totalCount">ทั้งหมด 0 รายชื่อ</span>
+                <span id="gateHintText" class="text-[#e05263] font-medium">สถานะปุ่มแต้ม: ถูกล็อก (ต้องแนบรูปหลักฐานด้านบนก่อน)</span>
+            </div>
+
+            <div id="tableContainer" class="overflow-x-auto rounded-xl border border-[#8f8ca3]/15">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-[#0e0f12]/90 border-b border-[#8f8ca3]/20 text-[11px] uppercase tracking-wider text-[#8f8ca3]">
+                            <th class="py-2.5 px-3 text-center w-14">อันดับ</th>
+                            <th class="py-2.5 px-3">รายชื่อ / ทีม</th>
+                            <th class="py-2.5 px-3 text-center w-24">แต้ม</th>
+                            <th class="py-2.5 px-3 text-center">ปุ่มปรับแต้มด่วน</th>
+                            <th class="py-2.5 px-3 text-center w-36">กรอกแต้มเอง</th>
+                            <th class="py-2.5 px-3 text-center w-14">ลบ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="playersList" class="divide-y divide-[#8f8ca3]/15 text-xs sm:text-sm"></tbody>
+                </table>
+            </div>
+
+            <div id="emptyState" class="hidden py-12 text-center space-y-1.5">
+                <p class="text-sm font-medium text-zinc-300">ยังไม่มีรายชื่อในตาราง</p>
+                <p class="text-xs text-zinc-500">กดปุ่ม "+ เพิ่มรายชื่อ / ทีม" เพื่อเริ่มต้น</p>
+            </div>
+        </section>
+
+        <!-- ==================== APPEND-ONLY ACTIVITY & PROOF LOG (NEVER HIDDEN / NEVER DELETED) ==================== -->
+        <section class="glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[#8f8ca3]/20 pb-3">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h2 class="text-base sm:text-lg font-bold text-zinc-100">Activity Log & Proof</h2>
+                        <span class="px-2 py-0.5 rounded-full text-[11px] bg-emerald-950/70 border border-emerald-400/35 text-emerald-300">Append-Only • ห้ามซ่อน/ห้ามลบถาวร</span>
+                        <span id="logCountBadge" class="text-xs text-[#8f8ca3]">0 รายการ</span>
+                    </div>
+                    <p class="text-xs text-[#b8bec9]">บันทึกทุกการบวก/ลบแต้ม เพิ่ม/ลบรายชื่อ รีเซ็ต และเปลี่ยนพื้นหลังตั้งแต่รายการแรกจนถึงปัจจุบัน</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <select id="logFilterSelect" class="px-3 py-1.5 rounded-xl bg-[#0e0f12]/85 border border-[#8f8ca3]/30 text-xs text-zinc-200 outline-none">
+                        <option value="all">Log: ทั้งหมด</option>
+                        <option value="score">Log: ปรับแต้ม</option>
+                        <option value="player">Log: รายชื่อ</option>
+                        <option value="reset">Log: รีเซ็ต</option>
+                        <option value="background">Log: พื้นหลัง</option>
+                        <option value="auth">Log: ตัวตน</option>
+                    </select>
+                    <button id="exportCsvBtn" type="button" class="px-3 py-1.5 rounded-xl bg-zinc-800/90 hover:bg-zinc-700 border border-[#8f8ca3]/30 text-xs text-zinc-200">ส่งออก CSV</button>
+                    <button id="exportJsonBtn" type="button" class="px-3 py-1.5 rounded-xl bg-zinc-800/90 hover:bg-zinc-700 border border-[#8f8ca3]/30 text-xs text-zinc-200">ส่งออก JSON</button>
+                </div>
+            </div>
+
+            <div id="logsContainer" class="space-y-2.5 max-h-[560px] overflow-y-auto pr-1"></div>
+            <div id="logsEmptyState" class="hidden py-10 text-center text-xs text-zinc-500">ยังไม่มีรายการใน Log</div>
+        </section>
+    </main>
+
+    <!-- ==================== MODAL: SCORE CONFIRMATION ==================== -->
+    <div id="scoreConfirmModal" role="dialog" aria-modal="true" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="glass-panel w-full max-w-md rounded-2xl p-5 border border-amber-400/35 space-y-4">
+            <div class="border-b border-[#8f8ca3]/20 pb-2.5">
+                <p class="text-[11px] uppercase tracking-widest text-amber-300">Double Check Before Commit</p>
+                <h3 class="text-lg font-bold text-zinc-100">ยืนยันการปรับแต้ม</h3>
+            </div>
+            <div id="scoreConfirmDetails" class="space-y-2 text-xs sm:text-sm text-zinc-200 bg-[#0e0f12]/75 rounded-xl p-3.5 border border-[#8f8ca3]/20"></div>
+            <div class="flex justify-end gap-2 pt-1">
+                <button id="scoreCancelBtn" type="button" class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs sm:text-sm text-zinc-200 font-medium">ยกเลิก</button>
+                <button id="scoreConfirmBtn" type="button" class="px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-400 hover:from-emerald-400 hover:to-emerald-300 text-zinc-950 text-xs sm:text-sm font-bold">ยืนยัน</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: ADD PLAYER / TEAM ==================== -->
+    <div id="addPlayerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="glass-panel w-full max-w-md rounded-2xl p-5 border border-[#8f8ca3]/30 space-y-4">
+            <div class="flex items-center justify-between border-b border-[#8f8ca3]/20 pb-2.5">
+                <h3 class="text-base font-semibold text-zinc-100">เพิ่มรายชื่อ / ทีม</h3>
+                <button id="closeAddPlayerModalBtn" type="button" class="text-zinc-400 hover:text-white text-lg leading-none">&times;</button>
+            </div>
+            <form id="addPlayerForm" class="space-y-3">
+                <div>
+                    <label class="block text-xs text-[#b8bec9] mb-1">ชื่อผู้เล่นหรือทีม *</label>
+                    <input id="playerNameInput" type="text" required maxlength="60" placeholder="กรอกชื่อผู้เล่นหรือทีม..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#0e0f12]/90 border border-[#8f8ca3]/30 text-sm text-zinc-100 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs text-[#b8bec9] mb-1">แต้มเริ่มต้น</label>
+                    <input id="initialScoreInput" type="number" value="0" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0e0f12]/90 border border-[#8f8ca3]/30 text-sm text-amber-300 font-semibold outline-none">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button id="cancelAddPlayerBtn" type="button" class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs text-zinc-200">ยกเลิก</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-semibold">บันทึกรายชื่อ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: CAMERA CAPTURE ==================== -->
+    <div id="cameraModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+        <div class="glass-panel w-full max-w-md rounded-2xl p-5 border border-[#8f8ca3]/30 space-y-4">
+            <div class="flex items-center justify-between border-b border-[#8f8ca3]/20 pb-2.5">
+                <h3 class="text-base font-semibold text-zinc-100">ถ่ายภาพหลักฐานสำหรับ Log</h3>
+                <button id="closeCameraBtn" type="button" class="text-zinc-400 hover:text-white text-lg leading-none">&times;</button>
+            </div>
+            <video id="cameraVideo" autoplay playsinline class="w-full rounded-xl bg-black aspect-video object-cover border border-[#8f8ca3]/25"></video>
+            <canvas id="cameraCanvas" class="hidden"></canvas>
+            <div class="flex justify-end gap-2">
+                <button id="cancelCameraBtn" type="button" class="px-4 py-2 rounded-xl bg-zinc-800 text-xs text-zinc-200">ยกเลิก</button>
+                <button id="capturePhotoBtn" type="button" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-semibold">ถ่ายและแนบรูป</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: DUAL BACKGROUND ==================== -->
+    <div id="bgModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="glass-panel w-full max-w-lg rounded-2xl p-5 border border-[#8f8ca3]/30 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-[#8f8ca3]/20 pb-2.5">
+                <h3 class="text-base font-semibold text-zinc-100">ตกแต่งพื้นหลังคู่ (ซ้าย - ขวา)</h3>
+                <button id="closeBgModalBtn" type="button" class="text-zinc-400 hover:text-white text-lg leading-none">&times;</button>
+            </div>
+
+            <div class="space-y-2 p-3 rounded-xl bg-[#0e0f12]/70 border border-[#8f8ca3]/20">
+                <div class="flex justify-between text-xs text-zinc-200">
+                    <span>รูปฝั่งซ้าย</span>
+                    <button id="clearLeftBgBtn" type="button" class="text-[#e05263]">ล้าง</button>
+                </div>
+                <input id="bgFileLeftInput" type="file" accept="image/*" class="block w-full text-xs text-zinc-400">
+                <div class="flex gap-2">
+                    <input id="bgUrlLeftInput" type="url" placeholder="ลิงก์รูปฝั่งซ้าย..." class="flex-1 px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 text-xs text-zinc-100 outline-none">
+                    <button id="applyBgUrlLeftBtn" type="button" class="px-3 py-1.5 rounded-lg bg-zinc-700 text-xs text-zinc-100">ใช้</button>
+                </div>
+            </div>
+
+            <div class="space-y-2 p-3 rounded-xl bg-[#0e0f12]/70 border border-[#8f8ca3]/20">
+                <div class="flex justify-between text-xs text-zinc-200">
+                    <span>รูปฝั่งขวา</span>
+                    <button id="clearRightBgBtn" type="button" class="text-[#e05263]">ล้าง</button>
+                </div>
+                <input id="bgFileRightInput" type="file" accept="image/*" class="block w-full text-xs text-zinc-400">
+                <div class="flex gap-2">
+                    <input id="bgUrlRightInput" type="url" placeholder="ลิงก์รูปฝั่งขวา..." class="flex-1 px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 text-xs text-zinc-100 outline-none">
+                    <button id="applyBgUrlRightBtn" type="button" class="px-3 py-1.5 rounded-lg bg-zinc-700 text-xs text-zinc-100">ใช้</button>
+                </div>
+            </div>
+
+            <div class="space-y-2.5">
+                <div>
+                    <div class="flex justify-between text-xs text-[#b8bec9] mb-1">
+                        <span>ความมืด (Dark Overlay)</span>
+                        <span id="darknessValue" class="text-amber-300 font-semibold">68%</span>
+                    </div>
+                    <input id="darknessSlider" type="range" min="0" max="92" value="68" class="w-full accent-amber-400">
+                </div>
+                <div>
+                    <div class="flex justify-between text-xs text-[#b8bec9] mb-1">
+                        <span>ความเบลอ (Blur)</span>
+                        <span id="blurValue" class="text-amber-300 font-semibold">2px</span>
+                    </div>
+                    <input id="blurSlider" type="range" min="0" max="16" value="2" class="w-full accent-amber-400">
+                </div>
+            </div>
+
+            <div class="flex justify-between pt-2 border-t border-[#8f8ca3]/20">
+                <button id="resetBgBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs text-zinc-400 hover:bg-zinc-800">รีเซ็ตเริ่มต้น</button>
+                <button id="doneBgBtn" type="button" class="px-5 py-1.5 rounded-xl bg-amber-500 text-zinc-950 text-xs font-semibold">เสร็จสิ้น</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: FIREBASE CONFIG ==================== -->
+    <div id="firebaseModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="glass-panel w-full max-w-lg rounded-2xl p-5 border border-[#8f8ca3]/30 space-y-3.5">
+            <div class="flex items-center justify-between border-b border-[#8f8ca3]/20 pb-2.5">
+                <h3 class="text-base font-semibold text-zinc-100">ตั้งค่า Firebase Firestore v11 (Real-Time Sync)</h3>
+                <button id="closeFirebaseBtn" type="button" class="text-zinc-400 hover:text-white text-lg leading-none">&times;</button>
+            </div>
+            <p class="text-xs text-[#b8bec9]">วาง JSON ของ <code>firebaseConfig</code> และรหัสห้อง เพื่อซิงก์คะแนนและ Log แบบเรียลไทม์ข้ามเครื่อง (หากเว้นว่างจะใช้ BroadcastChannel + localStorage ทันที)</p>
+            <div>
+                <label class="block text-xs text-[#b8bec9] mb-1">Room Key</label>
+                <input id="firebaseRoomInput" type="text" value="run-king-dumb-family" class="w-full px-3 py-2 rounded-xl bg-[#0e0f12]/90 border border-[#8f8ca3]/30 text-xs text-zinc-100 outline-none">
+            </div>
+            <div>
+                <label class="block text-xs text-[#b8bec9] mb-1">Firebase Config JSON</label>
+                <textarea id="firebaseConfigInput" rows="6" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}' class="w-full px-3 py-2 rounded-xl bg-[#0e0f12]/90 border border-[#8f8ca3]/30 text-xs font-mono text-zinc-100 outline-none"></textarea>
+            </div>
+            <div class="flex justify-between pt-2">
+                <button id="clearFirebaseBtn" type="button" class="px-3 py-2 rounded-xl bg-zinc-800 text-xs text-zinc-300">ใช้โหมด Local / Broadcast</button>
+                <button id="saveFirebaseBtn" type="button" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-semibold">เชื่อมต่อเรียลไทม์</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: CONFIRM ==================== -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="glass-panel w-full max-w-sm rounded-2xl p-5 border border-[#8f8ca3]/30 space-y-4">
+            <div class="space-y-1">
+                <h3 id="confirmTitle" class="text-base font-semibold text-zinc-100">ยืนยันการทำรายการ</h3>
+                <p id="confirmMessage" class="text-xs sm:text-sm text-[#b8bec9]"></p>
+            </div>
+            <div class="flex justify-end gap-2">
+                <button id="confirmCancelBtn" type="button" class="px-4 py-2 rounded-xl bg-zinc-800 text-xs text-zinc-200">ยกเลิก</button>
+                <button id="confirmOkBtn" type="button" class="px-4 py-2 rounded-xl bg-[#8b2635] hover:bg-[#a62d40] text-xs font-semibold text-white">ยืนยัน</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: LIGHTBOX ==================== -->
+    <div id="lightboxModal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
+        <div class="relative max-w-3xl w-full space-y-2.5 text-center">
+            <button id="closeLightboxBtn" type="button" class="ml-auto block px-3.5 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs text-zinc-100">ปิดรูป</button>
+            <img id="lightboxImg" src="" alt="รูปหลักฐานขนาดใหญ่" class="max-h-[80vh] mx-auto rounded-2xl border border-[#b8bec9]/30 shadow-2xl object-contain">
+            <p id="lightboxCaption" class="text-xs text-[#b8bec9]"></p>
+        </div>
+    </div>
+
+    <!-- ==================== APPLICATION SCRIPT ==================== -->
+    <script type="module">
+        // Global crash guards to prevent white screens
+        window.addEventListener('error', (event) => {
+            console.error('Global error guarded:', event.error || event.message);
+        });
+        window.addEventListener('unhandledrejection', (event) => {
+            console.error('Unhandled rejection guarded:', event.reason);
+        });
+
+        const STORAGE_KEYS = {
+            players: 'rkl_proof_players_v1',
+            logs: 'rkl_proof_logs_v1',
+            bg: 'rkl_proof_bg_v1',
+            actor: 'rkl_proof_actor_v1',
+            firebase: 'rkl_proof_firebase_v1',
+            seq: 'rkl_proof_log_seq_v1',
+        };
+
+        // 7-player default roster (excluding Thalay)
+        const DEFAULT_PLAYERS = [
+            { id: 'p-1', name: 'Kanompang', score: 0, updatedAt: Date.now() },
+            { id: 'p-2', name: 'Browen', score: 0, updatedAt: Date.now() },
+            { id: 'p-3', name: 'Dew', score: 0, updatedAt: Date.now() },
+            { id: 'p-4', name: 'Omelette', score: 0, updatedAt: Date.now() },
+            { id: 'p-5', name: 'Junior', score: 0, updatedAt: Date.now() },
+            { id: 'p-6', name: 'Sikker', score: 0, updatedAt: Date.now() },
+            { id: 'p-7', name: 'Worvae', score: 0, updatedAt: Date.now() },
+        ];
+
+        function safeClone(value) {
+            try {
+                if (typeof structuredClone === 'function') return structuredClone(value);
+            } catch {
+                // fallback
+            }
+            return JSON.parse(JSON.stringify(value));
+        }
+
+        function loadJson(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : safeClone(fallback);
+            } catch {
+                return safeClone(fallback);
+            }
+        }
+
+        function saveJson(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+                return true;
+            } catch (e) {
+                console.warn('localStorage quota/error guarded:', e);
+                return false;
+            }
+        }
+
+        function setElementInert(el, isInert) {
+            if (!el) return;
+            try {
+                el.inert = Boolean(isInert);
+            } catch {
+                // fallback
+            }
+            if (isInert) {
+                el.setAttribute('inert', '');
+                el.setAttribute('aria-hidden', 'true');
+            } else {
+                el.removeAttribute('inert');
+                el.setAttribute('aria-hidden', 'false');
+            }
+        }
+
+        const $ = (id) => document.getElementById(id);
+
+        // State
+        let players = loadJson(STORAGE_KEYS.players, DEFAULT_PLAYERS);
+        if (!Array.isArray(players)) players = safeClone(DEFAULT_PLAYERS);
+
+        let logs = loadJson(STORAGE_KEYS.logs, []);
+        if (!Array.isArray(logs)) logs = [];
+
+        let logSeqCounter = Number(loadJson(STORAGE_KEYS.seq, 0)) || 0;
+        for (const item of logs) {
+            if (typeof item?.seq === 'number' && item.seq > logSeqCounter) {
+                logSeqCounter = item.seq;
+            }
+        }
+
+        let bgSettings = loadJson(STORAGE_KEYS.bg, { leftImage: '', rightImage: '', darkness: 68, blur: 2 });
+        let actor = null; // Strictly require explicit confirmation on load
+        let pendingProofBatch = null; // { batchId, dataUrl, name, sizeKb, usedCount, createdAt }
+        let pendingScoreAction = null; // { playerId, delta, playerName, oldScore, newScore, note, batchId, proofImage }
+        let searchQuery = '';
+        let sortBy = 'scoreDesc';
+        let logFilter = 'all';
+        let pendingConfirmAction = null;
+        let lastAnimated = { id: null, delta: 0 };
+        let cameraStream = null;
+
+        // BroadcastChannel for instant cross-tab real-time sync
+        let broadcastChannel = null;
+        try {
+            if (typeof BroadcastChannel === 'function') {
+                broadcastChannel = new BroadcastChannel('rkl_scoreboard_rt_v1');
+            }
+        } catch {
+            broadcastChannel = null;
+        }
+
+        // Optional Firebase Firestore v11 state
+        let firestoreState = {
+            enabled: false,
+            db: null,
+            api: null,
+            room: 'run-king-dumb-family',
+            unsubscribeState: null,
+            unsubscribeBg: null,
+            unsubscribeLogs: null,
+        };
+
+        function showToast(message, tone = 'info') {
+            const banner = $('toastBanner');
+            const dot = $('toastDot');
+            const msg = $('toastMessage');
+            if (!banner || !dot || !msg) return;
+            msg.textContent = message;
+            dot.className = 'w-2.5 h-2.5 rounded-full shrink-0 ' + (
+                tone === 'success' ? 'bg-emerald-400' :
+                tone === 'error' ? 'bg-[#e05263]' : 'bg-amber-400'
+            );
+            banner.classList.remove('hidden');
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => banner.classList.add('hidden'), 3400);
+        }
+
+        function setLiveStatus(mode, text) {
+            const dot = $('liveStatusDot');
+            const label = $('liveStatusText');
+            if (label) label.textContent = text;
+            if (dot) {
+                dot.className = 'w-2 h-2 rounded-full ' + (
+                    mode === 'connected' ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]' :
+                    mode === 'error' ? 'bg-[#e05263]' : 'bg-amber-400'
+                );
+            }
+        }
+
+        function escapeHtml(str) {
+            const d = document.createElement('div');
+            d.textContent = String(str ?? '');
+            return d.innerHTML;
+        }
+
+        function formatTime(ts) {
+            try {
+                return new Date(ts).toLocaleString('th-TH', {
+                    day: '2-digit', month: '2-digit', year: '2-digit',
+                    hour: '2-digit', minute: '2-digit', second: '2-digit'
+                });
+            } catch {
+                return '';
+            }
+        }
+
+        // ==================== APPEND-ONLY UNION MERGE (NEVER HIDES / NEVER DELETES) ====================
+        function mergeLogsUnion(incomingList) {
+            const map = new Map();
+            for (const entry of logs) {
+                if (entry && entry.id) map.set(entry.id, entry);
+            }
+            if (Array.isArray(incomingList)) {
+                for (const entry of incomingList) {
+                    if (!entry || !entry.id) continue;
+                    const existing = map.get(entry.id);
+                    if (!existing) {
+                        map.set(entry.id, entry);
+                    } else {
+                        // Keep proofImage if either copy has it; keep highest seq
+                        const merged = {
+                            ...existing,
+                            ...entry,
+                            proofImage: entry.proofImage || existing.proofImage || null,
+                            seq: Math.max(Number(existing.seq) || 0, Number(entry.seq) || 0),
+                        };
+                        map.set(entry.id, merged);
+                    }
+                }
+            }
+            logs = Array.from(map.values()).sort((a, b) => {
+                const seqDiff = (Number(b.seq) || 0) - (Number(a.seq) || 0);
+                if (seqDiff !== 0) return seqDiff;
+                return (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0);
+            });
+            for (const item of logs) {
+                if (typeof item.seq === 'number' && item.seq > logSeqCounter) {
+                    logSeqCounter = item.seq;
+                }
+            }
+            saveJson(STORAGE_KEYS.logs, logs);
+            saveJson(STORAGE_KEYS.seq, logSeqCounter);
+            renderLogs();
+        }
+
+        function appendLog({ category, summary, delta = null, oldScore = null, newScore = null, proofImage = null, note = '', batchId = '' }) {
+            logSeqCounter += 1;
+            saveJson(STORAGE_KEYS.seq, logSeqCounter);
+
+            const entry = {
+                id: 'log-' + Date.now() + '-' + logSeqCounter + '-' + Math.random().toString(36).slice(2, 6),
+                seq: logSeqCounter,
+                category: category || 'general',
+                actor: actor?.name || 'ไม่ระบุชื่อ',
+                summary,
+                delta,
+                oldScore,
+                newScore,
+                batchId: batchId || '',
+                note: (note || '').trim(),
+                proofImage: proofImage || null,
+                timestamp: Date.now(),
+            };
+
+            mergeLogsUnion([entry]);
+            broadcastSync({ type: 'log_append', entry });
+            syncLogToFirestore(entry);
+        }
+
+        function renderLogs() {
+            const container = $('logsContainer');
+            const emptyState = $('logsEmptyState');
+            const badge = $('logCountBadge');
+            if (badge) badge.textContent = `${logs.length} รายการ (ทั้งหมด)`;
+
+            const filtered = logFilter === 'all'
+                ? logs
+                : logs.filter(l => l.category === logFilter);
+
+            if (filtered.length === 0) {
+                if (container) container.innerHTML = '';
+                emptyState?.classList.remove('hidden');
+                return;
+            }
+            emptyState?.classList.add('hidden');
+
+            if (container) {
+                container.innerHTML = filtered.map((entry) => {
+                    const seqTag = typeof entry.seq === 'number'
+                        ? `<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-900 border border-[#8f8ca3]/25 text-[#8f8ca3]">#${entry.seq}</span>`
+                        : '';
+                    const batchTag = entry.batchId
+                        ? `<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/30 text-amber-300">${escapeHtml(entry.batchId)}</span>`
+                        : '';
+                    const deltaHtml = typeof entry.delta === 'number'
+                        ? `<span class="px-2 py-0.5 rounded-full text-xs font-bold ${entry.delta >= 0 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35' : 'bg-[#8b2635]/35 text-[#f3b6be] border border-[#e05263]/45'}">${entry.delta >= 0 ? '+' : ''}${entry.delta}</span>`
+                        : '';
+                    const scoreMeta = (typeof entry.oldScore === 'number' && typeof entry.newScore === 'number')
+                        ? `<span class="text-[11px] text-[#8f8ca3]">(${entry.oldScore} → ${entry.newScore})</span>`
+                        : '';
+                    const noteHtml = entry.note
+                        ? `<p class="text-xs text-[#b8bec9] mt-1">หมายเหตุ: ${escapeHtml(entry.note)}</p>`
+                        : '';
+                    const proofHtml = entry.proofImage
+                        ? `<img src="${entry.proofImage}" alt="หลักฐาน Log" data-lightbox-src="${entry.proofImage}" data-lightbox-caption="#${entry.seq ?? ''} ${escapeHtml(entry.summary)} — โดย ${escapeHtml(entry.actor)}" class="lightbox-trigger w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover border border-[#b8bec9]/30 cursor-pointer shrink-0 hover:scale-105 transition-transform">`
+                        : '';
+
+                    return `
+                    <div class="rounded-xl bg-[#0e0f12]/75 border border-[#8f8ca3]/20 p-3 flex items-start justify-between gap-3">
+                        <div class="space-y-1 min-w-0">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                ${seqTag}
+                                <span class="text-xs font-semibold text-amber-300">${escapeHtml(entry.actor)}</span>
+                                <span class="text-[11px] px-2 py-0.5 rounded bg-zinc-800 text-[#b8bec9] uppercase">${escapeHtml(entry.category)}</span>
+                                ${batchTag}
+                                <span class="text-[11px] text-zinc-500">${formatTime(entry.timestamp)}</span>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm text-zinc-100">
+                                <span>${escapeHtml(entry.summary)}</span>
+                                ${deltaHtml}
+                                ${scoreMeta}
+                            </div>
+                            ${noteHtml}
+                        </div>
+                        ${proofHtml}
+                    </div>`;
+                }).join('');
+
+                container.querySelectorAll('.lightbox-trigger').forEach((img) => {
+                    img.addEventListener('click', () => {
+                        openLightbox(img.dataset.lightboxSrc, img.dataset.lightboxCaption);
+                    });
+                });
+            }
+        }
+
+        // ==================== STRICT BLOCKING IDENTITY GATE ====================
+        function syncActorUi() {
+            const modal = $('signInModal');
+            const appShell = $('appShell');
+            const actorLabel = $('currentActorLabel');
+            const isVerified = Boolean(actor && actor.name);
+
+            if (isVerified) {
+                modal?.classList.add('hidden');
+                modal?.setAttribute('data-auth-locked', 'false');
+                appShell?.classList.remove('hidden');
+                setElementInert(appShell, false);
+                if (actorLabel) actorLabel.textContent = actor.name;
+            } else {
+                appShell?.classList.add('hidden');
+                setElementInert(appShell, true);
+                modal?.classList.remove('hidden');
+                modal?.setAttribute('data-auth-locked', 'true');
+                if (actorLabel) actorLabel.textContent = '-';
+                setTimeout(() => $('actorNameInput')?.focus(), 40);
+            }
+        }
+
+        window.addEventListener('keydown', (e) => {
+            const modal = $('signInModal');
+            if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+        }, true);
+
+        $('signInForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = $('actorNameInput');
+            const errEl = $('actorNameError');
+            const name = (input?.value || '').trim();
+            if (!name) {
+                errEl?.classList.remove('hidden');
+                input?.focus();
+                return;
+            }
+            errEl?.classList.add('hidden');
+            actor = { name, verifiedAt: Date.now() };
+            saveJson(STORAGE_KEYS.actor, actor);
+            syncActorUi();
+            appendLog({ category: 'auth', summary: `ยืนยันตัวตนเข้าใช้งานในชื่อ "${name}"` });
+            showToast(`ยืนยันตัวตนเรียบร้อย: ${name}`, 'success');
+        });
+
+        $('actorNameInput')?.addEventListener('input', () => {
+            $('actorNameError')?.classList.add('hidden');
+        });
+
+        $('switchActorBtn')?.addEventListener('click', () => {
+            const prevName = actor?.name || '';
+            if (prevName) {
+                appendLog({ category: 'auth', summary: `ออกจากระบบ / เปลี่ยนตัวตนจาก "${prevName}"` });
+            }
+            actor = null;
+            pendingProofBatch = null;
+            pendingScoreAction = null;
+            try { localStorage.removeItem(STORAGE_KEYS.actor); } catch {}
+            renderProofGate();
+            syncActorUi();
+            if ($('actorNameInput')) $('actorNameInput').value = '';
+            showToast('ออกจากระบบแล้ว กรุณายืนยันตัวตนใหม่', 'info');
+        });
+
+        // ==================== PROOF GATE & BATCH MODE ====================
+        function compressImageToDataUrl(fileOrBlob, maxDim = 900, quality = 0.72) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('อ่านไฟล์รูปไม่สำเร็จ'));
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('ไฟล์รูปไม่ถูกต้อง'));
+                    img.onload = () => {
+                        let { width, height } = img;
+                        if (width > height && width > maxDim) {
+                            height = Math.round((height * maxDim) / width);
+                            width = maxDim;
+                        } else if (height >= width && height > maxDim) {
+                            width = Math.round((width * maxDim) / height);
+                            height = maxDim;
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        const dataUrl = canvas.toDataURL('image/jpeg', quality);
+                        const sizeKb = Math.max(1, Math.round((dataUrl.length * 3) / 4 / 1024));
+                        resolve({ dataUrl, name: fileOrBlob.name || 'proof.jpg', sizeKb });
+                    };
+                    img.src = reader.result;
+                };
+                reader.readAsDataURL(fileOrBlob);
+            });
+        }
+
+        function setProofBatch(compressed) {
+            if (!compressed || !compressed.dataUrl) {
+                pendingProofBatch = null;
+            } else {
+                pendingProofBatch = {
+                    batchId: 'BATCH-' + Date.now().toString(36).toUpperCase().slice(-5),
+                    dataUrl: compressed.dataUrl,
+                    name: compressed.name || 'proof.jpg',
+                    sizeKb: compressed.sizeKb || 1,
+                    usedCount: 0,
+                    createdAt: Date.now(),
+                };
+            }
+            renderProofGate();
+            renderPlayers();
+        }
+
+        function renderProofGate() {
+            const hasBatch = Boolean(pendingProofBatch && pendingProofBatch.dataUrl);
+            const singleUse = Boolean($('singleUseModeToggle')?.checked);
+            const badge = $('proofStatusBadge');
+            const batchBadge = $('batchIdBadge');
+            const resetBtn = $('resetBatchProofBtn');
+
+            if (hasBatch) {
+                badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-950/70 border border-emerald-400/50 text-emerald-300';
+                badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span>พร้อมบวก/ลบแต้ม (แนบรูปแล้ว)';
+                batchBadge.textContent = `${pendingProofBatch.batchId} • ใช้แล้ว ${pendingProofBatch.usedCount} ครั้ง`;
+                batchBadge.classList.remove('hidden');
+                resetBtn.classList.remove('hidden');
+                $('proofEmptyBox').classList.add('hidden');
+                $('proofPreviewBox').classList.remove('hidden');
+                $('proofPreviewBox').classList.add('flex');
+                $('proofPreviewImg').src = pendingProofBatch.dataUrl;
+                $('proofFileMeta').textContent = `${pendingProofBatch.name} (~${pendingProofBatch.sizeKb} KB)`;
+                $('proofUsageMeta').textContent = singleUse
+                    ? 'โหมด 1 รูป / 1 คน: จะรีเซ็ตอัตโนมัติหลังยืนยัน 1 ครั้ง'
+                    : 'โหมดหลายผู้เล่น: ใช้ซ้ำได้จนกว่าจะกดรีเซ็ตหลักฐาน / จบรอบนี้';
+                $('gateHintText').className = 'text-emerald-300 font-medium';
+                $('gateHintText').textContent = singleUse
+                    ? 'สถานะปุ่มแต้ม: ปลดล็อกแล้ว (โหมด 1 รูป / 1 คน)'
+                    : 'สถานะปุ่มแต้ม: ปลดล็อกแล้ว (บวก/ลบได้หลายคนจนกว่าจะกดรีเซ็ตหลักฐาน)';
+            } else {
+                badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#8b2635]/30 border border-[#e05263]/50 text-[#f3b6be]';
+                badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-[#e05263]"></span>ยังไม่ได้แนบรูปหลักฐาน (ล็อกปุ่มบวก/ลบแต้ม)';
+                batchBadge.classList.add('hidden');
+                resetBtn.classList.add('hidden');
+                $('proofEmptyBox').classList.remove('hidden');
+                $('proofPreviewBox').classList.add('hidden');
+                $('proofPreviewBox').classList.remove('flex');
+                $('gateHintText').className = 'text-[#e05263] font-medium';
+                $('gateHintText').textContent = 'สถานะปุ่มแต้ม: ถูกล็อก (ต้องแนบรูปหลักฐานด้านบนก่อน)';
+            }
+        }
+
+        $('singleUseModeToggle')?.addEventListener('change', () => {
+            renderProofGate();
+        });
+
+        $('resetBatchProofBtn')?.addEventListener('click', () => {
+            const oldBatch = pendingProofBatch?.batchId || '';
+            setProofBatch(null);
+            if ($('proofNoteInput')) $('proofNoteInput').value = '';
+            if (oldBatch) {
+                appendLog({ category: 'score', summary: `จบรอบ / รีเซ็ตชุดหลักฐาน ${oldBatch}`, batchId: oldBatch });
+            }
+            showToast('รีเซ็ตหลักฐานแล้ว ปุ่มแต้มถูกล็อกจนกว่าจะแนบรูปใหม่', 'info');
+        });
+
+        $('proofFileInput')?.addEventListener('change', async (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            try {
+                const compressed = await compressImageToDataUrl(file);
+                setProofBatch(compressed);
+                showToast('แนบรูปหลักฐานเรียบร้อย พร้อมปรับแต้มหลายคน', 'success');
+            } catch (err) {
+                showToast(err.message || 'แนบรูปไม่สำเร็จ', 'error');
+            } finally {
+                e.target.value = '';
+            }
+        });
+
+        $('proofPreviewImg')?.addEventListener('click', () => {
+            if (!pendingProofBatch) return;
+            openLightbox(pendingProofBatch.dataUrl, `หลักฐาน ${pendingProofBatch.batchId}: ${pendingProofBatch.name}`);
+        });
+
+        window.addEventListener('paste', async (e) => {
+            if ($('signInModal')?.dataset.authLocked === 'true') return;
+            const items = e.clipboardData?.items || [];
+            for (const item of items) {
+                if (item.type && item.type.startsWith('image/')) {
+                    const blob = item.getAsFile();
+                    if (!blob) continue;
+                    try {
+                        const compressed = await compressImageToDataUrl(blob);
+                        setProofBatch(compressed);
+                        showToast('วางรูปหลักฐานจากคลิปบอร์ดเรียบร้อย', 'success');
+                    } catch {
+                        showToast('ไม่สามารถวางรูปจากคลิปบอร์ดได้', 'error');
+                    }
+                    break;
+                }
+            }
+        });
+
+        // Camera modal
+        $('openCameraBtn')?.addEventListener('click', async () => {
+            if (!navigator.mediaDevices?.getUserMedia) {
+                showToast('เบราว์เซอร์นี้ไม่รองรับการเปิดกล้อง', 'error');
+                return;
+            }
+            try {
+                cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+                $('cameraVideo').srcObject = cameraStream;
+                $('cameraModal').classList.remove('hidden');
+                $('cameraModal').classList.add('flex');
+            } catch {
+                showToast('ไม่สามารถเปิดกล้องได้ กรุณาอัปโหลดไฟล์แทน', 'error');
+            }
+        });
+
+        function stopCamera() {
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(t => t.stop());
+                cameraStream = null;
+            }
+            $('cameraModal').classList.add('hidden');
+            $('cameraModal').classList.remove('flex');
+        }
+
+        $('closeCameraBtn')?.addEventListener('click', stopCamera);
+        $('cancelCameraBtn')?.addEventListener('click', stopCamera);
+        $('capturePhotoBtn')?.addEventListener('click', async () => {
+            const video = $('cameraVideo');
+            const canvas = $('cameraCanvas');
+            canvas.width = video.videoWidth || 640;
+            canvas.height = video.videoHeight || 480;
+            canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+            canvas.toBlob(async (blob) => {
+                if (!blob) return;
+                const compressed = await compressImageToDataUrl(blob);
+                setProofBatch({ ...compressed, name: 'camera-proof.jpg' });
+                stopCamera();
+                showToast('ถ่ายภาพหลักฐานเรียบร้อย', 'success');
+            }, 'image/jpeg', 0.8);
+        });
+
+        // ==================== SCOREBOARD & CONFIRMATION MODAL ====================
+        function computeRankMap() {
+            const sorted = [...players].sort((a, b) => b.score - a.score);
+            const map = {};
+            let rank = 1;
+            for (let i = 0; i < sorted.length; i++) {
+                if (i > 0 && sorted[i].score < sorted[i - 1].score) rank = i + 1;
+                map[sorted[i].id] = rank;
+            }
+            return map;
+        }
+
+        function renderPlayers() {
+            const rankMap = computeRankMap();
+            const isProofReady = Boolean(pendingProofBatch && pendingProofBatch.dataUrl);
+            const disabledAttr = isProofReady ? '' : 'disabled';
+
+            const list = players
+                .filter(p => p.name.toLowerCase().includes(searchQuery))
+                .sort((a, b) => {
+                    if (sortBy === 'scoreDesc') return b.score - a.score || a.name.localeCompare(b.name, 'th');
+                    if (sortBy === 'scoreAsc') return a.score - b.score || a.name.localeCompare(b.name, 'th');
+                    return a.name.localeCompare(b.name, 'th');
+                });
+
+            $('totalCount').textContent = `ทั้งหมด ${players.length} รายชื่อ`;
+
+            if (list.length === 0) {
+                $('playersList').innerHTML = '';
+                $('tableContainer').classList.add('hidden');
+                $('emptyState').classList.remove('hidden');
+                return;
+            }
+
+            $('tableContainer').classList.remove('hidden');
+            $('emptyState').classList.add('hidden');
+
+            $('playersList').innerHTML = list.map((p) => {
+                const rank = rankMap[p.id];
+                const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : rank;
+                const flash = lastAnimated.id === p.id
+                    ? (lastAnimated.delta >= 0 ? 'row-flash-up' : 'row-flash-down')
+                    : '';
+                const floatBadge = (lastAnimated.id === p.id && lastAnimated.delta !== 0)
+                    ? `<span class="float-delta -top-4 left-1/2 ${lastAnimated.delta > 0 ? 'text-emerald-400' : 'text-[#e05263]'}">${lastAnimated.delta > 0 ? '+' : ''}${lastAnimated.delta}</span>`
+                    : '';
+
+                return `
+                <tr class="${flash} hover:bg-zinc-800/35 transition-colors">
+                    <td class="py-2.5 px-3 text-center font-semibold text-zinc-300">${medal}</td>
+                    <td class="py-2.5 px-3 font-medium text-zinc-100 whitespace-nowrap max-w-[180px] truncate" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</td>
+                    <td class="py-2.5 px-3 text-center whitespace-nowrap">
+                        <div class="relative inline-flex items-center justify-center min-w-[3.4rem] px-2.5 py-1 rounded-lg bg-[#0e0f12]/90 border border-amber-400/25">
+                            ${floatBadge}
+                            <span class="font-bold tabular-nums text-amber-300">${p.score.toLocaleString('th-TH')}</span>
+                        </div>
+                    </td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">
+                        <div class="flex items-center justify-center gap-1.5">
+                            <button type="button" ${disabledAttr} data-score-id="${p.id}" data-delta="-25" class="proof-locked-btn px-2 py-1 rounded-md bg-[#8b2635]/35 hover:bg-[#8b2635]/60 border border-[#e05263]/45 text-[#f3b6be] text-xs font-bold">-25</button>
+                            <button type="button" ${disabledAttr} data-score-id="${p.id}" data-delta="-5" class="proof-locked-btn px-2 py-1 rounded-md bg-orange-500/20 hover:bg-orange-500/35 border border-orange-400/35 text-orange-200 text-xs font-semibold">-5</button>
+                            <button type="button" ${disabledAttr} data-score-id="${p.id}" data-delta="5" class="proof-locked-btn px-2 py-1 rounded-md bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/35 text-emerald-200 text-xs font-semibold">+5</button>
+                            <button type="button" ${disabledAttr} data-score-id="${p.id}" data-delta="15" class="proof-locked-btn px-2 py-1 rounded-md bg-emerald-500/30 hover:bg-emerald-500/45 border border-emerald-400/45 text-emerald-100 text-xs font-bold">+15</button>
+                            <button type="button" ${disabledAttr} data-score-id="${p.id}" data-delta="20" class="proof-locked-btn px-2 py-1 rounded-md bg-amber-500/25 hover:bg-amber-500/45 border border-amber-400/45 text-amber-200 text-xs font-bold">+20</button>
+                        </div>
+                    </td>
+                    <td class="py-2.5 px-3 text-center whitespace-nowrap">
+                        <div class="inline-flex items-center bg-[#0e0f12]/90 rounded-lg border border-[#8f8ca3]/30 p-0.5">
+                            <input type="number" id="custom-${p.id}" placeholder="แต้ม" ${disabledAttr} class="proof-locked-btn w-12 px-1 py-0.5 bg-transparent text-center text-xs text-zinc-100 outline-none">
+                            <button type="button" ${disabledAttr} data-custom-id="${p.id}" data-sign="-1" class="proof-locked-btn px-2 py-0.5 text-[#e05263] hover:bg-[#8b2635]/30 rounded text-xs font-bold">-</button>
+                            <button type="button" ${disabledAttr} data-custom-id="${p.id}" data-sign="1" class="proof-locked-btn px-2 py-0.5 text-emerald-300 hover:bg-emerald-500/25 rounded text-xs font-bold">+</button>
+                        </div>
+                    </td>
+                    <td class="py-2.5 px-3 text-center">
+                        <button type="button" data-delete-id="${p.id}" class="p-1.5 rounded-lg text-zinc-400 hover:text-[#e05263] hover:bg-[#8b2635]/20 transition-colors" title="ลบรายชื่อ">✕</button>
+                    </td>
+                </tr>`;
+            }).join('');
+
+            document.querySelectorAll('[data-score-id]').forEach((btn) => {
+                btn.addEventListener('click', () => requestScoreConfirmation(btn.dataset.scoreId, Number(btn.dataset.delta)));
+            });
+            document.querySelectorAll('[data-custom-id]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const input = $(`custom-${btn.dataset.customId}`);
+                    const raw = Number(input?.value);
+                    if (!Number.isFinite(raw) || raw === 0) {
+                        showToast('กรุณากรอกตัวเลขแต้มก่อน', 'error');
+                        return;
+                    }
+                    requestScoreConfirmation(btn.dataset.customId, Math.abs(raw) * Number(btn.dataset.sign));
+                });
+            });
+            document.querySelectorAll('[data-delete-id]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const target = players.find(x => x.id === btn.dataset.deleteId);
+                    if (!target) return;
+                    openConfirm('ลบรายชื่อ', `ต้องการลบ "${target.name}" ออกจากตารางใช่หรือไม่?`, () => {
+                        players = players.filter(x => x.id !== target.id);
+                        saveJson(STORAGE_KEYS.players, players);
+                        broadcastSync({ type: 'players_update', players });
+                        syncPlayersToFirestore();
+                        appendLog({
+                            category: 'player',
+                            summary: `ลบรายชื่อ "${target.name}"`,
+                            proofImage: pendingProofBatch?.dataUrl || null,
+                            batchId: pendingProofBatch?.batchId || '',
+                            note: $('proofNoteInput')?.value || '',
+                        });
+                        renderPlayers();
+                        showToast(`ลบ "${target.name}" แล้ว`, 'info');
+                    });
+                });
+            });
+        }
+
+        function requestScoreConfirmation(playerId, delta) {
+            if (!actor?.name) {
+                syncActorUi();
+                showToast('กรุณายืนยันตัวตนก่อนปรับแต้ม', 'error');
+                return;
+            }
+            if (!pendingProofBatch || !pendingProofBatch.dataUrl) {
+                showToast('ต้องแนบรูปหลักฐานที่แถบด้านบนก่อนจึงจะบวก/ลบแต้มได้', 'error');
+                return;
+            }
+            const player = players.find(p => p.id === playerId);
+            if (!player) return;
+
+            const oldScore = player.score;
+            const newScore = oldScore + delta;
+            const note = ($('proofNoteInput')?.value || '').trim();
+
+            pendingScoreAction = {
+                playerId: player.id,
+                playerName: player.name,
+                delta,
+                oldScore,
+                newScore,
+                note,
+                batchId: pendingProofBatch.batchId,
+                proofImage: pendingProofBatch.dataUrl,
+            };
+
+            $('scoreConfirmDetails').innerHTML = `
+                <div class="flex justify-between"><span class="text-[#8f8ca3]">ผู้เล่น / ทีม:</span><span class="font-semibold text-white">${escapeHtml(player.name)}</span></div>
+                <div class="flex justify-between"><span class="text-[#8f8ca3]">การปรับแต้ม:</span><span class="font-bold ${delta >= 0 ? 'text-emerald-300' : 'text-[#e05263]'}">${delta >= 0 ? '+' : ''}${delta}</span></div>
+                <div class="flex justify-between"><span class="text-[#8f8ca3]">คะแนน:</span><span class="font-mono text-amber-300">${oldScore} → ${newScore}</span></div>
+                <div class="flex justify-between"><span class="text-[#8f8ca3]">ผู้ยืนยัน:</span><span class="text-zinc-100">${escapeHtml(actor.name)}</span></div>
+                <div class="flex justify-between"><span class="text-[#8f8ca3]">ชุดหลักฐาน:</span><span class="font-mono text-amber-200">${escapeHtml(pendingProofBatch.batchId)}</span></div>
+                ${note ? `<div class="pt-1 border-t border-zinc-800 text-xs text-[#b8bec9]">หมายเหตุ: ${escapeHtml(note)}</div>` : ''}
+                <img src="${escapeHtml(pendingProofBatch.dataUrl)}" alt="หลักฐาน" class="mt-2 w-full max-h-36 object-cover rounded-lg border border-zinc-700">
+            `;
+
+            $('scoreConfirmModal').classList.remove('hidden');
+            $('scoreConfirmModal').classList.add('flex');
+        }
+
+        function closeScoreConfirmModal() {
+            $('scoreConfirmModal').classList.add('hidden');
+            $('scoreConfirmModal').classList.remove('flex');
+            pendingScoreAction = null;
+        }
+
+        $('scoreCancelBtn')?.addEventListener('click', () => {
+            closeScoreConfirmModal();
+            showToast('ยกเลิกการปรับแต้มแล้ว คะแนนและชุดหลักฐานยังอยู่ครบ', 'info');
+        });
+
+        $('scoreConfirmBtn')?.addEventListener('click', () => {
+            if (!pendingScoreAction) return;
+            const action = pendingScoreAction;
+            closeScoreConfirmModal();
+
+            const player = players.find(p => p.id === action.playerId);
+            if (!player) return;
+
+            player.score = action.newScore;
+            player.updatedAt = Date.now();
+            lastAnimated = { id: player.id, delta: action.delta };
+
+            saveJson(STORAGE_KEYS.players, players);
+            broadcastSync({ type: 'players_update', players });
+            syncPlayersToFirestore();
+
+            appendLog({
+                category: 'score',
+                summary: `${action.delta >= 0 ? 'บวก' : 'ลบ'}แต้มให้ "${player.name}"`,
+                delta: action.delta,
+                oldScore: action.oldScore,
+                newScore: action.newScore,
+                proofImage: action.proofImage,
+                batchId: action.batchId,
+                note: action.note,
+            });
+
+            if (pendingProofBatch && pendingProofBatch.batchId === action.batchId) {
+                pendingProofBatch.usedCount += 1;
+                if ($('singleUseModeToggle')?.checked) {
+                    pendingProofBatch = null;
+                    if ($('proofNoteInput')) $('proofNoteInput').value = '';
+                }
+            }
+
+            renderProofGate();
+            renderPlayers();
+            showToast(`ยืนยันปรับแต้ม "${player.name}" (${action.delta >= 0 ? '+' : ''}${action.delta}) เรียบร้อย`, 'success');
+        });
+
+        // Add player modal
+        $('openAddPlayerModalBtn')?.addEventListener('click', () => {
+            $('addPlayerModal').classList.remove('hidden');
+            $('addPlayerModal').classList.add('flex');
+            $('playerNameInput').focus();
+        });
+        function closeAddPlayerModal() {
+            $('addPlayerModal').classList.add('hidden');
+            $('addPlayerModal').classList.remove('flex');
+        }
+        $('closeAddPlayerModalBtn')?.addEventListener('click', closeAddPlayerModal);
+        $('cancelAddPlayerBtn')?.addEventListener('click', closeAddPlayerModal);
+
+        $('addPlayerForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = $('playerNameInput').value.trim();
+            const score = Number($('initialScoreInput').value) || 0;
+            if (!name) return;
+            const newPlayer = { id: 'p-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), name, score, updatedAt: Date.now() };
+            players.push(newPlayer);
+            saveJson(STORAGE_KEYS.players, players);
+            broadcastSync({ type: 'players_update', players });
+            syncPlayersToFirestore();
+            appendLog({
+                category: 'player',
+                summary: `เพิ่มรายชื่อ "${name}" (แต้มเริ่มต้น ${score})`,
+                newScore: score,
+                proofImage: pendingProofBatch?.dataUrl || null,
+                batchId: pendingProofBatch?.batchId || '',
+                note: $('proofNoteInput')?.value || '',
+            });
+            $('playerNameInput').value = '';
+            $('initialScoreInput').value = '0';
+            closeAddPlayerModal();
+            renderPlayers();
+            showToast(`เพิ่ม "${name}" เรียบร้อย`, 'success');
+        });
+
+        $('searchInput')?.addEventListener('input', (e) => {
+            searchQuery = e.target.value.trim().toLowerCase();
+            renderPlayers();
+        });
+
+        $('sortSelect')?.addEventListener('change', (e) => {
+            sortBy = e.target.value;
+            renderPlayers();
+        });
+
+        $('resetAllBtn')?.addEventListener('click', () => {
+            if (players.length === 0) return;
+            openConfirm('รีเซ็ตคะแนนทั้งหมด', 'ต้องการตั้งคะแนนทุกคนกลับเป็น 0 ใช่หรือไม่?', () => {
+                players = players.map(p => ({ ...p, score: 0, updatedAt: Date.now() }));
+                saveJson(STORAGE_KEYS.players, players);
+                broadcastSync({ type: 'players_update', players });
+                syncPlayersToFirestore();
+                appendLog({
+                    category: 'reset',
+                    summary: `รีเซ็ตคะแนนทั้งหมดเป็น 0 (${players.length} รายชื่อ)`,
+                    proofImage: pendingProofBatch?.dataUrl || null,
+                    batchId: pendingProofBatch?.batchId || '',
+                    note: $('proofNoteInput')?.value || '',
+                });
+                renderPlayers();
+                showToast('รีเซ็ตคะแนนทั้งหมดแล้ว', 'info');
+            });
+        });
+
+        $('clearAllBtn')?.addEventListener('click', () => {
+            if (players.length === 0) return;
+            openConfirm('ล้างรายชื่อทั้งหมด', 'ต้องการลบรายชื่อและทีมทั้งหมดออกจากตารางใช่หรือไม่? (Log จะยังคงอยู่ครบ)', () => {
+                const count = players.length;
+                players = [];
+                saveJson(STORAGE_KEYS.players, players);
+                broadcastSync({ type: 'players_update', players });
+                syncPlayersToFirestore();
+                appendLog({
+                    category: 'player',
+                    summary: `ล้างรายชื่อทั้งหมด (${count} รายชื่อ)`,
+                    proofImage: pendingProofBatch?.dataUrl || null,
+                    batchId: pendingProofBatch?.batchId || '',
+                    note: $('proofNoteInput')?.value || '',
+                });
+                renderPlayers();
+                showToast('ล้างรายชื่อทั้งหมดแล้ว', 'info');
+            });
+        });
+
+        // ==================== LOG FILTER & EXPORT ====================
+        $('logFilterSelect')?.addEventListener('change', (e) => {
+            logFilter = e.target.value;
+            renderLogs();
+        });
+
+        $('exportJsonBtn')?.addEventListener('click', () => {
+            const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), players, logs }, null, 2)], { type: 'application/json' });
+            downloadBlob(blob, 'rkl-scoreboard-logs.json');
+        });
+
+        $('exportCsvBtn')?.addEventListener('click', () => {
+            const header = ['seq', 'timestamp', 'actor', 'category', 'batchId', 'summary', 'delta', 'oldScore', 'newScore', 'note', 'hasProof'];
+            const rows = logs.map(l => [
+                l.seq ?? '',
+                new Date(l.timestamp).toISOString(),
+                l.actor, l.category, l.batchId ?? '', l.summary, l.delta ?? '', l.oldScore ?? '', l.newScore ?? '', l.note ?? '', l.proofImage ? 'yes' : 'no'
+            ].map(v => `"${String(v).replaceAll('"', '""')}"`).join(','));
+            const blob = new Blob(['\uFEFF' + [header.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+            downloadBlob(blob, 'rkl-scoreboard-logs.csv');
+        });
+
+        function downloadBlob(blob, filename) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        // ==================== CONFIRM & LIGHTBOX ====================
+        function openConfirm(title, message, onOk) {
+            $('confirmTitle').textContent = title;
+            $('confirmMessage').textContent = message;
+            pendingConfirmAction = onOk;
+            $('confirmModal').classList.remove('hidden');
+            $('confirmModal').classList.add('flex');
+        }
+        function closeConfirm() {
+            $('confirmModal').classList.add('hidden');
+            $('confirmModal').classList.remove('flex');
+            pendingConfirmAction = null;
+        }
+        $('confirmCancelBtn')?.addEventListener('click', closeConfirm);
+        $('confirmOkBtn')?.addEventListener('click', () => {
+            if (typeof pendingConfirmAction === 'function') pendingConfirmAction();
+            closeConfirm();
+        });
+
+        function openLightbox(src, caption = '') {
+            $('lightboxImg').src = src;
+            $('lightboxCaption').textContent = caption;
+            $('lightboxModal').classList.remove('hidden');
+            $('lightboxModal').classList.add('flex');
+        }
+        $('closeLightboxBtn')?.addEventListener('click', () => {
+            $('lightboxModal').classList.add('hidden');
+            $('lightboxModal').classList.remove('flex');
+        });
+
+        // ==================== DUAL BACKGROUND CONTROLS ====================
+        function applyBackground() {
+            if (bgSettings.leftImage) {
+                $('bgLeftPanel').style.backgroundImage = `url("${bgSettings.leftImage}")`;
+                $('watermarkLeft').classList.add('hidden');
+            } else {
+                $('bgLeftPanel').style.backgroundImage = '';
+                $('watermarkLeft').classList.remove('hidden');
+            }
+            if (bgSettings.rightImage) {
+                $('bgRightPanel').style.backgroundImage = `url("${bgSettings.rightImage}")`;
+                $('watermarkRight').classList.add('hidden');
+            } else {
+                $('bgRightPanel').style.backgroundImage = '';
+                $('watermarkRight').classList.remove('hidden');
+            }
+            const alpha = (bgSettings.darkness / 100).toFixed(2);
+            $('bgOverlayLayer').style.backgroundColor = `rgba(14, 15, 18, ${alpha})`;
+            $('bgOverlayLayer').style.backdropFilter = `blur(${bgSettings.blur}px)`;
+            $('bgOverlayLayer').style.webkitBackdropFilter = `blur(${bgSettings.blur}px)`;
+            $('darknessSlider').value = bgSettings.darkness;
+            $('darknessValue').textContent = `${bgSettings.darkness}%`;
+            $('blurSlider').value = bgSettings.blur;
+            $('blurValue').textContent = `${bgSettings.blur}px`;
+        }
+
+        function saveBackground(logChange = false) {
+            saveJson(STORAGE_KEYS.bg, bgSettings);
+            broadcastSync({ type: 'bg_update', bgSettings });
+            syncBackgroundToFirestore();
+            if (logChange) {
+                appendLog({ category: 'background', summary: 'อัปเดตการตั้งค่าพื้นหลังคู่' });
+            }
+        }
+
+        $('openBgModalBtn')?.addEventListener('click', () => { $('bgModal').classList.remove('hidden'); $('bgModal').classList.add('flex'); });
+        $('closeBgModalBtn')?.addEventListener('click', () => { $('bgModal').classList.add('hidden'); $('bgModal').classList.remove('flex'); });
+        $('doneBgBtn')?.addEventListener('click', () => { $('bgModal').classList.add('hidden'); $('bgModal').classList.remove('flex'); });
+
+        $('bgFileLeftInput')?.addEventListener('change', async (e) => {
+            const f = e.target.files?.[0];
+            if (!f) return;
+            const c = await compressImageToDataUrl(f, 1280, 0.72);
+            bgSettings.leftImage = c.dataUrl;
+            applyBackground();
+            saveBackground(true);
+        });
+        $('bgFileRightInput')?.addEventListener('change', async (e) => {
+            const f = e.target.files?.[0];
+            if (!f) return;
+            const c = await compressImageToDataUrl(f, 1280, 0.72);
+            bgSettings.rightImage = c.dataUrl;
+            applyBackground();
+            saveBackground(true);
+        });
+        $('applyBgUrlLeftBtn')?.addEventListener('click', () => {
+            const url = $('bgUrlLeftInput').value.trim();
+            if (!url) return;
+            bgSettings.leftImage = url;
+            applyBackground();
+            saveBackground(true);
+        });
+        $('applyBgUrlRightBtn')?.addEventListener('click', () => {
+            const url = $('bgUrlRightInput').value.trim();
+            if (!url) return;
+            bgSettings.rightImage = url;
+            applyBackground();
+            saveBackground(true);
+        });
+        $('clearLeftBgBtn')?.addEventListener('click', () => { bgSettings.leftImage = ''; applyBackground(); saveBackground(true); });
+        $('clearRightBgBtn')?.addEventListener('click', () => { bgSettings.rightImage = ''; applyBackground(); saveBackground(true); });
+        $('darknessSlider')?.addEventListener('input', (e) => { bgSettings.darkness = Number(e.target.value); applyBackground(); saveBackground(false); });
+        $('blurSlider')?.addEventListener('input', (e) => { bgSettings.blur = Number(e.target.value); applyBackground(); saveBackground(false); });
+        $('resetBgBtn')?.addEventListener('click', () => {
+            bgSettings = { leftImage: '', rightImage: '', darkness: 68, blur: 2 };
+            applyBackground();
+            saveBackground(true);
+        });
+
+        // ==================== BROADCASTCHANNEL CROSS-TAB SYNC ====================
+        function broadcastSync(payload) {
+            try {
+                broadcastChannel?.postMessage(payload);
+            } catch {
+                // ignore
+            }
+        }
+
+        if (broadcastChannel) {
+            broadcastChannel.onmessage = (event) => {
+                const msg = event.data;
+                if (!msg || !msg.type) return;
+                if (msg.type === 'players_update' && Array.isArray(msg.players)) {
+                    players = msg.players;
+                    saveJson(STORAGE_KEYS.players, players);
+                    renderPlayers();
+                } else if (msg.type === 'log_append' && msg.entry) {
+                    mergeLogsUnion([msg.entry]);
+                } else if (msg.type === 'bg_update' && msg.bgSettings) {
+                    bgSettings = msg.bgSettings;
+                    saveJson(STORAGE_KEYS.bg, bgSettings);
+                    applyBackground();
+                }
+            };
+        }
+
+        // ==================== OPTIONAL FIREBASE FIRESTORE v11 REAL-TIME SYNC ====================
+        async function connectFirebase(configObj, room) {
+            try {
+                const [{ initializeApp, getApps }, firestoreMod] = await Promise.all([
+                    import('https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js'),
+                    import('https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js'),
+                ]);
+                const app = getApps().length ? getApps()[0] : initializeApp(configObj);
+                const db = firestoreMod.getFirestore(app);
+
+                firestoreState.unsubscribeState?.();
+                firestoreState.unsubscribeBg?.();
+                firestoreState.unsubscribeLogs?.();
+
+                firestoreState = {
+                    enabled: true,
+                    db,
+                    api: firestoreMod,
+                    room: room || 'run-king-dumb-family',
+                    unsubscribeState: null,
+                    unsubscribeBg: null,
+                    unsubscribeLogs: null,
+                };
+
+                const stateDoc = firestoreMod.doc(db, 'rkl_rt_v1', firestoreState.room, 'state', 'scoreboard');
+                firestoreState.unsubscribeState = firestoreMod.onSnapshot(stateDoc, (snap) => {
+                    if (snap.exists()) {
+                        const data = snap.data();
+                        if (Array.isArray(data.players)) {
+                            players = data.players;
+                            saveJson(STORAGE_KEYS.players, players);
+                            renderPlayers();
+                        }
+                    } else {
+                        syncPlayersToFirestore();
+                    }
+                    setLiveStatus('connected', 'เชื่อมต่อสด (Firestore)');
+                }, () => setLiveStatus('error', 'ขัดข้อง'));
+
+                const bgDoc = firestoreMod.doc(db, 'rkl_rt_v1', firestoreState.room, 'settings', 'background');
+                firestoreState.unsubscribeBg = firestoreMod.onSnapshot(bgDoc, (snap) => {
+                    if (snap.exists()) {
+                        const data = snap.data();
+                        if (data && typeof data.darkness === 'number') {
+                            bgSettings = { ...bgSettings, ...data };
+                            saveJson(STORAGE_KEYS.bg, bgSettings);
+                            applyBackground();
+                        }
+                    }
+                });
+
+                const logsCol = firestoreMod.collection(db, 'rkl_rt_v1', firestoreState.room, 'logs');
+                const logsQuery = firestoreMod.query(logsCol, firestoreMod.orderBy('seq', 'desc'));
+                firestoreState.unsubscribeLogs = firestoreMod.onSnapshot(logsQuery, (snap) => {
+                    const remoteLogs = snap.docs.map(d => d.data());
+                    if (remoteLogs.length > 0) {
+                        mergeLogsUnion(remoteLogs);
+                    }
+                });
+
+                showToast('เชื่อมต่อ Firebase Firestore v11 เรียบร้อย', 'success');
+            } catch (err) {
+                console.warn('Firebase v11 connection guarded:', err);
+                setLiveStatus('offline', 'ซิงก์เฉพาะเบราว์เซอร์');
+            }
+        }
+
+        async function syncPlayersToFirestore() {
+            if (!firestoreState.enabled || !firestoreState.db || !firestoreState.api) return;
+            try {
+                const { doc, setDoc } = firestoreState.api;
+                const stateDoc = doc(firestoreState.db, 'rkl_rt_v1', firestoreState.room, 'state', 'scoreboard');
+                await setDoc(stateDoc, { players, updatedAt: Date.now() }, { merge: true });
+            } catch {
+                setLiveStatus('error', 'ขัดข้อง');
+            }
+        }
+
+        async function syncBackgroundToFirestore() {
+            if (!firestoreState.enabled || !firestoreState.db || !firestoreState.api) return;
+            try {
+                const { doc, setDoc } = firestoreState.api;
+                const bgDoc = doc(firestoreState.db, 'rkl_rt_v1', firestoreState.room, 'settings', 'background');
+                await setDoc(bgDoc, { ...bgSettings, updatedAt: Date.now() }, { merge: true });
+            } catch {
+                setLiveStatus('error', 'ขัดข้อง');
+            }
+        }
+
+        async function syncLogToFirestore(entry) {
+            if (!firestoreState.enabled || !firestoreState.db || !firestoreState.api) return;
+            try {
+                const { doc, setDoc } = firestoreState.api;
+                const logDoc = doc(firestoreState.db, 'rkl_rt_v1', firestoreState.room, 'logs', entry.id);
+                await setDoc(logDoc, entry, { merge: true });
+            } catch {
+                setLiveStatus('error', 'ขัดข้อง');
+            }
+        }
+
+        $('openFirebaseBtn')?.addEventListener('click', () => {
+            const saved = loadJson(STORAGE_KEYS.firebase, null);
+            if (saved?.config) $('firebaseConfigInput').value = JSON.stringify(saved.config, null, 2);
+            if (saved?.room) $('firebaseRoomInput').value = saved.room;
+            $('firebaseModal').classList.remove('hidden');
+            $('firebaseModal').classList.add('flex');
+        });
+        $('closeFirebaseBtn')?.addEventListener('click', () => {
+            $('firebaseModal').classList.add('hidden');
+            $('firebaseModal').classList.remove('flex');
+        });
+        $('clearFirebaseBtn')?.addEventListener('click', () => {
+            try { localStorage.removeItem(STORAGE_KEYS.firebase); } catch {}
+            firestoreState.unsubscribeState?.();
+            firestoreState.unsubscribeBg?.();
+            firestoreState.unsubscribeLogs?.();
+            firestoreState.enabled = false;
+            setLiveStatus('offline', 'ซิงก์เฉพาะเบราว์เซอร์');
+            $('firebaseModal').classList.add('hidden');
+            $('firebaseModal').classList.remove('flex');
+            showToast('สลับเป็นโหมด Local + BroadcastChannel แล้ว', 'info');
+        });
+        $('saveFirebaseBtn')?.addEventListener('click', async () => {
+            const room = $('firebaseRoomInput').value.trim() || 'run-king-dumb-family';
+            try {
+                const config = JSON.parse($('firebaseConfigInput').value.trim());
+                saveJson(STORAGE_KEYS.firebase, { config, room });
+                $('firebaseModal').classList.add('hidden');
+                $('firebaseModal').classList.remove('flex');
+                await connectFirebase(config, room);
+            } catch {
+                showToast('รูปแบบ Firebase Config JSON ไม่ถูกต้อง', 'error');
+            }
+        });
+
+        // ==================== BOOT ====================
+        try {
+            applyBackground();
+            syncActorUi();
+            renderProofGate();
+            renderPlayers();
+            renderLogs();
+
+            const savedFirebase = loadJson(STORAGE_KEYS.firebase, null);
+            if (savedFirebase?.config?.apiKey) {
+                connectFirebase(savedFirebase.config, savedFirebase.room);
+            } else {
+                setLiveStatus('offline', 'ซิงก์เฉพาะเบราว์เซอร์');
+            }
+        } catch (bootErr) {
+            console.error('Boot error guarded:', bootErr);
+            syncActorUi();
+        }
+    </script>
+</body>
+</html>
