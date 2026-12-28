@@ -53,7 +53,7 @@
             -webkit-backdrop-filter: blur(14px);
             border: 1px solid rgba(184, 190, 201, 0.16);
             box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-        }
+        }ฤ
 
         .grunge-atmosphere {
             background-image:
@@ -1735,8 +1735,9 @@
 (() => {
   const TRACKS = [{ title: "P9d - Me Against Everybody", sub: "STANDARD", src: "./song.mp3", cover: "" }];
   const audio = new Audio();
-  audio.preload = "metadata";
-  audio.volume = 0.2;
+audio.autoplay = true;
+audio.preload = "auto";
+audio.volume = 0.2;
 
   const wrap = document.getElementById("rklNpWrap");
   const pill = document.getElementById("rklNpPill");
@@ -1808,7 +1809,39 @@
     stateText.textContent = pillTag.textContent = "AUDIO ERROR";
   });
 
-  loadTrack(0, false);
+  let unlocked = false;
+  function tryAutoplay() {
+    audio.play().then(() => {
+      unlocked = true;
+      sync();
+    }).catch(() => {
+      sync();
+    });
+  }
+
+  function unlockOnFirstInteraction() {
+    if (unlocked || !audio.paused) return;
+    audio.play().then(() => {
+      unlocked = true;
+      removeUnlockListeners();
+      sync();
+    }).catch(() => {});
+  }
+
+  const unlockEvents = ["pointerdown", "keydown", "touchstart"];
+  function addUnlockListeners() {
+    unlockEvents.forEach((ev) => document.addEventListener(ev, unlockOnFirstInteraction, { passive: true }));
+  }
+  function removeUnlockListeners() {
+    unlockEvents.forEach((ev) => document.removeEventListener(ev, unlockOnFirstInteraction));
+  }
+
+  addUnlockListeners();
+  loadTrack(0, true);
+  audio.addEventListener("canplay", () => {
+    if (audio.paused && !unlocked) tryAutoplay();
+  }, { once: true });
+    
 })();
 </script>
 
