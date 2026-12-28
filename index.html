@@ -1689,46 +1689,45 @@
 (function () {
   const VIDEO_ID = '48mkC5vnCtI';
   let player = null, isReady = false, isPlaying = false, isMuted = true;
-  let unlockedByUser = false;
+  let unlocked = false;
 
-  function updateUI(playing) {
+  function syncUI() {
     const playIcon = document.getElementById('playIcon');
     const musicStatus = document.getElementById('musicStatus');
     const musicCover = document.getElementById('musicCover');
     const muteBtn = document.getElementById('muteBtn');
 
-    if (playIcon) playIcon.textContent = playing ? '❚❚' : '▶';
-    if (musicCover) musicCover.classList.toggle('spinning', playing);
+    if (playIcon) playIcon.textContent = isPlaying ? '❚❚' : '▶';
+    if (musicCover) musicCover.classList.toggle('spinning', isPlaying);
     if (muteBtn) muteBtn.textContent = isMuted ? '🔇' : '🔊';
-
     if (musicStatus) {
-      if (!playing) musicStatus.textContent = 'PAUSE PLAYING';
-      else musicStatus.textContent = isMuted ? 'MUTED (CLICK)' : 'NOW PLAYING';
+      musicStatus.textContent = isPlaying
+        ? (isMuted ? 'MUTED - CLICK SOUND' : 'NOW PLAYING')
+        : 'PAUSE PLAYING';
     }
   }
 
-  function tryAutoplay() {
+  function startMutedAutoplay() {
     if (!isReady || !player) return;
-    // พยายามเล่นแบบปิดเสียงก่อนเพื่อให้เบราว์เซอร์ยอมให้รันเอง
     player.mute();
     isMuted = true;
     player.playVideo();
   }
 
-  function unlockAudioOnFirstInteraction() {
-    if (unlockedByUser) return;
-    unlockedByUser = true;
-    if (isReady && player) {
+  function unlockOnFirstGesture() {
+    if (unlocked || !isReady || !player) return;
+    unlocked = true;
+    player.playVideo();
+    setTimeout(() => {
       player.unMute();
       player.setVolume(40);
       isMuted = false;
-      player.playVideo();
-      updateUI(true);
-    }
+      syncUI();
+    }, 120);
   }
 
-  ['pointerdown', 'keydown', 'touchstart'].forEach((evt) => {
-    window.addEventListener(evt, unlockAudioOnFirstInteraction, { once: true, passive: true });
+  ['pointerdown', 'click', 'keydown'].forEach((ev) => {
+    document.addEventListener(ev, unlockOnFirstGesture, { once: true, capture: true });
   });
 
   const prevReady = window.onYouTubeIframeAPIReady;
@@ -1744,21 +1743,23 @@
         loop: 1,
         playlist: VIDEO_ID,
         controls: 0,
-        rel: 0
+        rel: 0,
+        playsinline: 1
       },
       events: {
         onReady: () => {
           isReady = true;
           player.setVolume(40);
-          tryAutoplay();
+          startMutedAutoplay();
+          setTimeout(startMutedAutoplay, 800);
         },
-        onError: () => {
+        onError: (e) => {
           const st = document.getElementById('musicStatus');
-          if (st) st.textContent = 'EMBED BLOCKED';
+          if (st) st.textContent = 'YT ERR ' + e.data;
         },
         onStateChange: (e) => {
           isPlaying = (e.data === YT.PlayerState.PLAYING);
-          updateUI(isPlaying);
+          syncUI();
         }
       }
     });
@@ -1780,23 +1781,24 @@
     if (isPlaying) {
       player.pauseVideo();
     } else {
+      unlocked = true;
+      player.playVideo();
       player.unMute();
       player.setVolume(40);
       isMuted = false;
-      player.playVideo();
+      syncUI();
     }
   };
 
   window.toggleMute = function () {
     if (!isReady || !player) return;
     isMuted = !isMuted;
-    if (isMuted) {
-      player.mute();
-    } else {
+    if (isMuted) player.mute();
+    else {
       player.unMute();
       player.setVolume(40);
     }
-    updateUI(isPlaying);
+    syncUI();
   };
 })();
 </script>
