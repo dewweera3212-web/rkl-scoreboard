@@ -1652,123 +1652,60 @@
             syncActorUi();
         }
 </script>
-<script>
-(function () {
-  const VIDEO_ID = '48mkC5vnCtI';
-  let player = null;
-  let isReady = false;
-  let isPlaying = false;
-  let isMuted = false;
+    <script>
+      const AUDIO_SRC = './P9d%20Me%20Against%20Everybody%20prod.P8d.mp3';
+  const bgAudio = new Audio(AUDIO_SRC);
+  bgAudio.loop = true;
+  bgAudio.volume = 0.4; // ปรับความดังได้ตั้งแต่ 0.0 ถึง 1.0
 
-  const syncUI = () => {
-    const icon = document.getElementById('playIcon');
-    const cover = document.getElementById('musicCover');
-    const muteBtn = document.getElementById('muteBtn');
-    const status = document.getElementById('musicStatus');
-    if (icon) icon.textContent = isPlaying ? '❚❚' : '▶';
-    if (cover) cover.classList.toggle('spinning', isPlaying);
-    if (muteBtn) muteBtn.textContent = isMuted ? '🔇' : '🔊';
-    if (status) {
-      status.textContent = isPlaying
-        ? (isMuted ? 'MUTED (CLICK)' : 'NOW PLAYING')
-        : (isReady ? 'CLICK ANYWHERE TO PLAY' : 'LOADING YT...');
+  // เช็กสถานะของเพลงแล้วอัปเดตหน้าตาปุ่ม NOW PLAYING
+  function updateMusicUI() {
+    isPlaying = !bgAudio.paused;
+    isMuted = bgAudio.muted;
+    if (typeof syncUI === 'function') {
+      syncUI();
     }
-  };
-
-  // ดักคลิกทั้งหน้าเว็บ: ถ้ายังไม่เล่นจะพยายามเปิดทันที (จะเอาออกก็ต่อเมื่อเล่นสำเร็จแล้ว)
-  const unlockAndPlay = (e) => {
-    // ถ้ากดที่ตัวเล่นเพลงเอง ให้ togglePlay จัดการ
-    if (e && e.target && e.target.closest && e.target.closest('#musicWidget')) return;
-    if (!isReady || !player) return;
-
-    player.unMute();
-    player.setVolume(40);
-    isMuted = false;
-    player.playVideo();
-
-    // พอเล่นจริงแล้วค่อยลบ listener ออก เพื่อไม่ให้รบกวนตอนผู้ใช้กดหยุดเองทีหลัง
-    setTimeout(() => {
-      if (isPlaying) {
-        removeUnlockListeners();
-      }
-    }, 300);
-  };
-
-  const removeUnlockListeners = () => {
-    document.removeEventListener('click', unlockAndPlay, true);
-    document.removeEventListener('touchstart', unlockAndPlay, true);
-    document.removeEventListener('keydown', unlockAndPlay, true);
-  };
-
-  document.addEventListener('click', unlockAndPlay, true);
-  document.addEventListener('touchstart', unlockAndPlay, true);
-  document.addEventListener('keydown', unlockAndPlay, true);
-
-  const prevReady = window.onYouTubeIframeAPIReady;
-  window.onYouTubeIframeAPIReady = function () {
-    if (typeof prevReady === 'function') prevReady();
-    player = new YT.Player('yt-player', {
-      height: '135',
-      width: '240',
-      videoId: VIDEO_ID,
-      playerVars: {
-        autoplay: 0,
-        loop: 1,
-        playlist: VIDEO_ID,
-        controls: 0,
-        playsinline: 1,
-        rel: 0
-      },
-      events: {
-        onReady: () => {
-          isReady = true;
-          player.setVolume(40);
-          syncUI();
-        },
-        onError: (e) => {
-          const status = document.getElementById('musicStatus');
-          if (status) status.textContent = 'EMBED BLOCKED ' + e.data;
-        },
-        onStateChange: (e) => {
-          isPlaying = (e.data === YT.PlayerState.PLAYING);
-          if (isPlaying) removeUnlockListeners();
-          syncUI();
-        }
-      }
-    });
-  };
-
-  if (!window.YT) {
-    const s = document.createElement('script');
-    s.src = 'https://www.youtube.com/iframe_api';
-    document.head.appendChild(s);
-  } else if (window.YT && window.YT.Player) {
-    window.onYouTubeIframeAPIReady();
   }
 
+  // เมื่อกดปุ่มเล่น / หยุด
   window.togglePlay = function () {
-    if (!isReady || !player) {
-      window.open('https://youtu.be/' + VIDEO_ID, '_blank', 'noopener');
-      return;
-    }
-    if (isPlaying) {
-      removeUnlockListeners(); // ถ้าผู้ใช้ตั้งใจกดหยุดเอง จะได้ไม่เด้งเล่นใหม่ตอนคลิกที่อื่น
-      player.pauseVideo();
+    if (bgAudio.paused) {
+      if (typeof removeUnlockListeners === 'function') {
+        removeUnlockListeners();
+      }
+      bgAudio.muted = isMuted;
+      bgAudio.play()
+        .then(() => {
+          updateMusicUI();
+        })
+        .catch((err) => {
+          console.error('เล่นเพลงไม่สำเร็จ:', err);
+        });
     } else {
-      player.unMute();
-      player.setVolume(40);
-      isMuted = false;
-      player.playVideo();
+      if (typeof removeUnlockListeners === 'function') {
+        removeUnlockListeners();
+      }
+      bgAudio.pause();
+      updateMusicUI();
     }
   };
 
+  // เมื่อกดปุ่มเปิด / ปิดเสียง (Mute)
   window.toggleMute = function () {
-    if (!isReady || !player) return;
     isMuted = !isMuted;
-    isMuted ? player.mute() : (player.unMute(), player.setVolume(40));
-    syncUI();
+    bgAudio.muted = isMuted;
+    updateMusicUI();
   };
-})();
+
+  // อัปเดต UI อัตโนมัติเมื่อสถานะเสียงเปลี่ยน
+  bgAudio.addEventListener('play', updateMusicUI);
+  bgAudio.addEventListener('pause', updateMusicUI);
+  bgAudio.addEventListener('volumechange', updateMusicUI);
+
+  // แจ้งเตือนใน Console ถ้าหาไฟล์เพลงไม่เจอ (เช่น ชื่อไฟล์ไม่ตรง)
+  bgAudio.addEventListener('error', () => {
+    console.error('หาไฟล์เพลงไม่เจอหรือโหลดไม่ได้:', AUDIO_SRC);
+  });
 </script>
 </body>
 </html>
