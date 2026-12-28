@@ -1652,57 +1652,13 @@
             syncActorUi();
         }
 </script>
-<div id="yt-player-wrap" style="position:fixed;width:240px;height:135px;bottom:84px;right:24px;opacity:0.01;pointer-events:none;z-index:2147483646;">
-  <div id="yt-player"></div>
-</div>
-
-<div class="music-widget" id="musicWidget">
-  <div class="music-cover-wrap" onclick="togglePlay()">
-    <img src="https://i.ytimg.com/vi/48mkC5vnCtI/hqdefault.jpg" alt="Cover" class="music-cover" id="musicCover">
-    <div class="music-play-icon" id="playIcon">▶</div>
-  </div>
-
-  <div class="music-info" onclick="togglePlay()">
-    <div class="music-status" id="musicStatus">LOADING YT...</div>
-    <div class="music-title">P9d - Me Against Everybody</div>
-  </div>
-
-  <button class="music-toggle-btn" onclick="toggleMute()" title="ปิด/เปิดเสียง" id="muteBtn">🔊</button>
-</div>
-
-<style>
-  #musicWidget.music-widget {
-    position: fixed !important;
-    bottom: 24px !important;
-    right: 24px !important;
-    z-index: 2147483647 !important;
-    display: flex !important;
-    align-items: center;
-    gap: 12px;
-    padding: 8px 16px 8px 8px;
-    background: rgba(18, 18, 22, 0.92);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 999px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.65);
-    color: #fff;
-    font-family: system-ui, -apple-system, sans-serif;
-  }
-  .music-cover-wrap { position: relative; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; cursor: pointer; flex-shrink: 0; }
-  .music-cover { width: 100%; height: 100%; object-fit: cover; }
-  .music-cover.spinning { animation: ytSpin 12s linear infinite; }
-  @keyframes ytSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-  .music-play-icon { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.45); font-size: 14px; }
-  .music-info { display: flex; flex-direction: column; max-width: 185px; cursor: pointer; }
-  .music-status { font-size: 10px; letter-spacing: 1px; color: #b5b5be; font-weight: 600; }
-  .music-title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .music-toggle-btn { background: none; border: none; color: #fff; font-size: 16px; cursor: pointer; }
-</style>
-
 <script>
 (function () {
   const VIDEO_ID = '48mkC5vnCtI';
-  let player = null, isReady = false, isPlaying = false, isMuted = true, unlocked = false;
+  let player = null;
+  let isReady = false;
+  let isPlaying = false;
+  let isMuted = false;
 
   const syncUI = () => {
     const icon = document.getElementById('playIcon');
@@ -1715,25 +1671,38 @@
     if (status) {
       status.textContent = isPlaying
         ? (isMuted ? 'MUTED (CLICK)' : 'NOW PLAYING')
-        : (isReady ? 'CLICK TO PLAY' : 'LOADING YT...');
+        : (isReady ? 'CLICK ANYWHERE TO PLAY' : 'LOADING YT...');
     }
   };
 
-  const unlockAudio = () => {
-    if (unlocked || !isReady || !player) return;
-    unlocked = true;
+  // ดักคลิกทั้งหน้าเว็บ: ถ้ายังไม่เล่นจะพยายามเปิดทันที (จะเอาออกก็ต่อเมื่อเล่นสำเร็จแล้ว)
+  const unlockAndPlay = (e) => {
+    // ถ้ากดที่ตัวเล่นเพลงเอง ให้ togglePlay จัดการ
+    if (e && e.target && e.target.closest && e.target.closest('#musicWidget')) return;
+    if (!isReady || !player) return;
+
+    player.unMute();
+    player.setVolume(40);
+    isMuted = false;
     player.playVideo();
+
+    // พอเล่นจริงแล้วค่อยลบ listener ออก เพื่อไม่ให้รบกวนตอนผู้ใช้กดหยุดเองทีหลัง
     setTimeout(() => {
-      player.unMute();
-      player.setVolume(40);
-      isMuted = false;
-      syncUI();
-    }, 150);
+      if (isPlaying) {
+        removeUnlockListeners();
+      }
+    }, 300);
   };
 
-  ['pointerdown', 'keydown', 'touchstart'].forEach((ev) => {
-    document.addEventListener(ev, unlockAudio, { once: true, capture: true });
-  });
+  const removeUnlockListeners = () => {
+    document.removeEventListener('click', unlockAndPlay, true);
+    document.removeEventListener('touchstart', unlockAndPlay, true);
+    document.removeEventListener('keydown', unlockAndPlay, true);
+  };
+
+  document.addEventListener('click', unlockAndPlay, true);
+  document.addEventListener('touchstart', unlockAndPlay, true);
+  document.addEventListener('keydown', unlockAndPlay, true);
 
   const prevReady = window.onYouTubeIframeAPIReady;
   window.onYouTubeIframeAPIReady = function () {
@@ -1742,13 +1711,18 @@
       height: '135',
       width: '240',
       videoId: VIDEO_ID,
-      playerVars: { autoplay: 1, mute: 1, loop: 1, playlist: VIDEO_ID, controls: 0, playsinline: 1, rel: 0 },
+      playerVars: {
+        autoplay: 0,
+        loop: 1,
+        playlist: VIDEO_ID,
+        controls: 0,
+        playsinline: 1,
+        rel: 0
+      },
       events: {
         onReady: () => {
           isReady = true;
           player.setVolume(40);
-          player.mute();
-          player.playVideo();
           syncUI();
         },
         onError: (e) => {
@@ -1757,6 +1731,7 @@
         },
         onStateChange: (e) => {
           isPlaying = (e.data === YT.PlayerState.PLAYING);
+          if (isPlaying) removeUnlockListeners();
           syncUI();
         }
       }
@@ -1767,7 +1742,7 @@
     const s = document.createElement('script');
     s.src = 'https://www.youtube.com/iframe_api';
     document.head.appendChild(s);
-  } else if (window.YT.Player) {
+  } else if (window.YT && window.YT.Player) {
     window.onYouTubeIframeAPIReady();
   }
 
@@ -1777,14 +1752,13 @@
       return;
     }
     if (isPlaying) {
+      removeUnlockListeners(); // ถ้าผู้ใช้ตั้งใจกดหยุดเอง จะได้ไม่เด้งเล่นใหม่ตอนคลิกที่อื่น
       player.pauseVideo();
     } else {
-      unlocked = true;
-      player.playVideo();
       player.unMute();
       player.setVolume(40);
       isMuted = false;
-      syncUI();
+      player.playVideo();
     }
   };
 
