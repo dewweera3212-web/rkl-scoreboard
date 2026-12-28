@@ -1652,7 +1652,7 @@
             syncActorUi();
         }
 </script>
-<div id="yt-player-wrap" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;bottom:0;right:0;">
+<div id="yt-player-wrap" style="position:fixed;width:240px;height:135px;bottom:84px;right:24px;opacity:0.01;pointer-events:none;z-index:2147483646;">
   <div id="yt-player"></div>
 </div>
 
@@ -1702,30 +1702,62 @@
 <script>
 (function () {
   const VIDEO_ID = '48mkC5vnCtI';
-  let player = null, isReady = false, isPlaying = false, isMuted = false;
+  let player = null, isReady = false, isPlaying = false, isMuted = true, unlocked = false;
+
+  const syncUI = () => {
+    const icon = document.getElementById('playIcon');
+    const cover = document.getElementById('musicCover');
+    const muteBtn = document.getElementById('muteBtn');
+    const status = document.getElementById('musicStatus');
+    if (icon) icon.textContent = isPlaying ? '❚❚' : '▶';
+    if (cover) cover.classList.toggle('spinning', isPlaying);
+    if (muteBtn) muteBtn.textContent = isMuted ? '🔇' : '🔊';
+    if (status) {
+      status.textContent = isPlaying
+        ? (isMuted ? 'MUTED (CLICK)' : 'NOW PLAYING')
+        : (isReady ? 'CLICK TO PLAY' : 'LOADING YT...');
+    }
+  };
+
+  const unlockAudio = () => {
+    if (unlocked || !isReady || !player) return;
+    unlocked = true;
+    player.playVideo();
+    setTimeout(() => {
+      player.unMute();
+      player.setVolume(40);
+      isMuted = false;
+      syncUI();
+    }, 150);
+  };
+
+  ['pointerdown', 'keydown', 'touchstart'].forEach((ev) => {
+    document.addEventListener(ev, unlockAudio, { once: true, capture: true });
+  });
 
   const prevReady = window.onYouTubeIframeAPIReady;
   window.onYouTubeIframeAPIReady = function () {
     if (typeof prevReady === 'function') prevReady();
     player = new YT.Player('yt-player', {
-      height: '1',
-      width: '1',
+      height: '135',
+      width: '240',
       videoId: VIDEO_ID,
-      playerVars: { autoplay: 0, loop: 1, playlist: VIDEO_ID, controls: 0, rel: 0 },
+      playerVars: { autoplay: 1, mute: 1, loop: 1, playlist: VIDEO_ID, controls: 0, playsinline: 1, rel: 0 },
       events: {
         onReady: () => {
           isReady = true;
           player.setVolume(40);
-          document.getElementById('musicStatus').textContent = 'CLICK TO PLAY';
+          player.mute();
+          player.playVideo();
+          syncUI();
         },
-        onError: () => {
-          document.getElementById('musicStatus').textContent = 'EMBED BLOCKED';
+        onError: (e) => {
+          const status = document.getElementById('musicStatus');
+          if (status) status.textContent = 'EMBED BLOCKED ' + e.data;
         },
         onStateChange: (e) => {
           isPlaying = (e.data === YT.PlayerState.PLAYING);
-          document.getElementById('playIcon').textContent = isPlaying ? '❚❚' : '▶';
-          document.getElementById('musicStatus').textContent = isPlaying ? 'NOW PLAYING' : 'PAUSE PLAYING';
-          document.getElementById('musicCover').classList.toggle('spinning', isPlaying);
+          syncUI();
         }
       }
     });
@@ -1744,14 +1776,23 @@
       window.open('https://youtu.be/' + VIDEO_ID, '_blank', 'noopener');
       return;
     }
-    isPlaying ? player.pauseVideo() : player.playVideo();
+    if (isPlaying) {
+      player.pauseVideo();
+    } else {
+      unlocked = true;
+      player.playVideo();
+      player.unMute();
+      player.setVolume(40);
+      isMuted = false;
+      syncUI();
+    }
   };
 
   window.toggleMute = function () {
     if (!isReady || !player) return;
     isMuted = !isMuted;
-    isMuted ? player.mute() : player.unMute();
-    document.getElementById('muteBtn').textContent = isMuted ? '🔇' : '🔊';
+    isMuted ? player.mute() : (player.unMute(), player.setVolume(40));
+    syncUI();
   };
 })();
 </script>
