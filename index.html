@@ -1652,5 +1652,30 @@
             syncActorUi();
         }
             </script>
+    <script>
+(function () {
+  const DEFAULT_FIREBASE = {
+    room: "rkl-dumb-family",
+    config: {
+      apiKey: "AIzaSyD8QkD2syvvXRGaWQcyB0JMH6wVwKs1V30",
+      authDomain: "rkl-scoreboard.firebaseapp.com",
+      databaseURL: "https://rkl-scoreboard-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "rkl-scoreboard",
+      storageBucket: "rkl-scoreboard.firebasestorage.app",
+      messagingSenderId: "998827175901",
+      appId: "1:998827175901:web:ebdd82f3dabf559dbc9034",
+      measurementId: "G-WJYM8DJFMZ"
+    }
+  };
+
+  try {
+    const keyName = (typeof STORAGE_KEYS !== "undefined" && STORAGE_KEYS.firebase) || "rkl_firebase_v11";
+    const current = JSON.parse(localStorage.getItem(keyName) || "null");
+    if (!current || !current.config || !current.config.apiKey) {
+      localStorage.setItem(keyName, JSON.stringify(DEFAULT_FIREBASE));
+    }
+  } catch (_) {}
+})();
+</script>
 </body>
 </html>
