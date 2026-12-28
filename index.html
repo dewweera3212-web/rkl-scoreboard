@@ -1686,5 +1686,213 @@
   });
 })();
 </script>
+    <!-- ตัวเล่น YouTube แบบซ่อน (ใช้ API ควบคุม) -->
+<div id="yt-player-wrap" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;bottom:0;right:0;">
+  <div id="yt-player"></div>
+</div>
+
+<!-- Floating Music Player Widget -->
+<div class="music-widget" id="musicWidget">
+  <div class="music-cover-wrap" onclick="togglePlay()">
+    <!-- ใส่รูปปกเพลงที่ต้องการ (หรือใช้รูปจาก YouTube ได้) -->
+    <img src="https://i.ytimg.com/vi/48mkC5vnCtI/hqdefault.jpg" alt="Cover" class="music-cover" id="musicCover">
+    <div class="music-play-icon" id="playIcon">▶</div>
+  </div>
+
+  <div class="music-info" onclick="togglePlay()">
+    <div class="music-status" id="musicStatus">CLICK TO PLAY</div>
+    <div class="music-title">P9d - Me Against Everybody</div>
+  </div>
+
+  <button class="music-toggle-btn" onclick="toggleMute()" title="ปิด/เปิดเสียง" id="muteBtn">
+    🔊
+  </button>
+</div>
+
+<style>
+  .music-widget {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px 8px 8px;
+    background: rgba(18, 18, 22, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55);
+    color: #fff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    user-select: none;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .music-widget:hover {
+    border-color: rgba(255, 255, 255, 0.28);
+    transform: translateY(-2px);
+  }
+
+  .music-cover-wrap {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .music-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .music-cover.spinning {
+    animation: spin 12s linear infinite;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .music-play-icon {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.45);
+    font-size: 14px;
+    color: #fff;
+  }
+
+  .music-info {
+    display: flex;
+    flex-direction: column;
+    max-width: 185px;
+    cursor: pointer;
+  }
+
+  .music-status {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #a0a0a8;
+    font-weight: 600;
+  }
+
+  .music-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .music-toggle-btn {
+    background: transparent;
+    border: none;
+    color: #d1d1d6;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .music-toggle-btn:hover {
+    color: #fff;
+  }
+</style>
+
+<script>
+  const VIDEO_ID = '48mkC5vnCtI';
+  let player;
+  let isReady = false;
+  let isPlaying = false;
+  let isMuted = false;
+
+  // โหลด YouTube IFrame API
+  const tag = document.createElement('script');
+  tag.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(tag);
+
+  function onYouTubeIframeAPIReady() {
+    player = new YT.Player('yt-player', {
+      height: '1',
+      width: '1',
+      videoId: VIDEO_ID,
+      playerVars: {
+        autoplay: 0,
+        loop: 1,
+        playlist: VIDEO_ID,
+        controls: 0,
+        rel: 0
+      },
+      events: {
+        onReady: () => {
+          isReady = true;
+          player.setVolume(40);
+        },
+        onStateChange: (event) => {
+          if (event.data === YT.PlayerState.PLAYING) {
+            isPlaying = true;
+            setPlayingUI(true);
+          } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+            isPlaying = false;
+            setPlayingUI(false);
+          }
+        }
+      }
+    });
+  }
+
+  function setPlayingUI(playing) {
+    const playIcon = document.getElementById('playIcon');
+    const musicStatus = document.getElementById('musicStatus');
+    const musicCover = document.getElementById('musicCover');
+
+    if (playing) {
+      playIcon.textContent = '❚❚';
+      musicStatus.textContent = 'NOW PLAYING';
+      musicCover.classList.add('spinning');
+    } else {
+      playIcon.textContent = '▶';
+      musicStatus.textContent = 'PAUSE PLAYING';
+      musicCover.classList.remove('spinning');
+    }
+  }
+
+  function togglePlay() {
+    if (!isReady) return;
+    if (isPlaying) {
+      player.pauseVideo();
+    } else {
+      player.playVideo();
+    }
+  }
+
+  function toggleMute() {
+    if (!isReady) return;
+    const muteBtn = document.getElementById('muteBtn');
+    if (isMuted) {
+      player.unMute();
+      isMuted = false;
+      muteBtn.textContent = '🔊';
+    } else {
+      player.mute();
+      isMuted = true;
+      muteBtn.textContent = '🔇';
+    }
+  }
+</script>
 </body>
 </html>
