@@ -1652,60 +1652,53 @@
             syncActorUi();
         }
 </script>
-    <script>
-      const AUDIO_SRC = './P9d%20Me%20Against%20Everybody%20prod.P8d.mp3';
-  const bgAudio = new Audio(AUDIO_SRC);
-  bgAudio.loop = true;
-  bgAudio.volume = 0.4; // ปรับความดังได้ตั้งแต่ 0.0 ถึง 1.0
+<style>
+  #npMiniBar{position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(15,15,20,.92);border:1px solid rgba(255,255,255,.18);color:#fff;font:600 12px/1.2 system-ui,sans-serif;backdrop-filter:blur(8px)}
+  #npMiniBar button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;padding:5px 10px;cursor:pointer;font:inherit}
+</style>
+<div id="npMiniBar">
+  <span id="npStatus">NOW PLAYING: P9d</span>
+  <button id="npPlayBtn" type="button">Play</button>
+  <button id="npMuteBtn" type="button">Mute</button>
+</div>
+<script>
+(() => {
+  const audio = new Audio('./song.mp3'); // เปลี่ยนชื่อไฟล์ใน repo เป็น song.mp3 จะชัวร์สุด
+  audio.loop = true;
+  audio.volume = 0.4;
 
-  // เช็กสถานะของเพลงแล้วอัปเดตหน้าตาปุ่ม NOW PLAYING
-  function updateMusicUI() {
-    isPlaying = !bgAudio.paused;
-    isMuted = bgAudio.muted;
-    if (typeof syncUI === 'function') {
-      syncUI();
-    }
-  }
+  const statusEl = document.getElementById('npStatus');
+  const playBtn = document.getElementById('npPlayBtn');
+  const muteBtn = document.getElementById('npMuteBtn');
 
-  // เมื่อกดปุ่มเล่น / หยุด
-  window.togglePlay = function () {
-    if (bgAudio.paused) {
-      if (typeof removeUnlockListeners === 'function') {
-        removeUnlockListeners();
-      }
-      bgAudio.muted = isMuted;
-      bgAudio.play()
-        .then(() => {
-          updateMusicUI();
-        })
-        .catch((err) => {
-          console.error('เล่นเพลงไม่สำเร็จ:', err);
-        });
-    } else {
-      if (typeof removeUnlockListeners === 'function') {
-        removeUnlockListeners();
-      }
-      bgAudio.pause();
-      updateMusicUI();
-    }
+  const refresh = () => {
+    playBtn.textContent = audio.paused ? 'Play' : 'Pause';
+    muteBtn.textContent = audio.muted ? 'Unmute' : 'Mute';
   };
 
-  // เมื่อกดปุ่มเปิด / ปิดเสียง (Mute)
-  window.toggleMute = function () {
-    isMuted = !isMuted;
-    bgAudio.muted = isMuted;
-    updateMusicUI();
-  };
-
-  // อัปเดต UI อัตโนมัติเมื่อสถานะเสียงเปลี่ยน
-  bgAudio.addEventListener('play', updateMusicUI);
-  bgAudio.addEventListener('pause', updateMusicUI);
-  bgAudio.addEventListener('volumechange', updateMusicUI);
-
-  // แจ้งเตือนใน Console ถ้าหาไฟล์เพลงไม่เจอ (เช่น ชื่อไฟล์ไม่ตรง)
-  bgAudio.addEventListener('error', () => {
-    console.error('หาไฟล์เพลงไม่เจอหรือโหลดไม่ได้:', AUDIO_SRC);
+  playBtn.addEventListener('click', async () => {
+    try {
+      if (audio.paused) await audio.play();
+      else audio.pause();
+    } catch (e) {
+      statusEl.textContent = 'Play blocked / error';
+      console.error(e);
+    }
+    refresh();
   });
+
+  muteBtn.addEventListener('click', () => {
+    audio.muted = !audio.muted;
+    refresh();
+  });
+
+  audio.addEventListener('error', () => {
+    statusEl.textContent = '404 / Load failed';
+    console.error('Audio load error:', audio.src);
+  });
+
+  refresh();
+})();
 </script>
 </body>
 </html>
