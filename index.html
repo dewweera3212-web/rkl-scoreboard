@@ -1653,52 +1653,188 @@
         }
 </script>
 <style>
-  #npMiniBar{position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(15,15,20,.92);border:1px solid rgba(255,255,255,.18);color:#fff;font:600 12px/1.2 system-ui,sans-serif;backdrop-filter:blur(8px)}
-  #npMiniBar button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;padding:5px 10px;cursor:pointer;font:inherit}
-</style>
-<div id="npMiniBar">
-  <span id="npStatus">NOW PLAYING: P9d</span>
-  <button id="npPlayBtn" type="button">Play</button>
-  <button id="npMuteBtn" type="button">Mute</button>
-</div>
-<script>
-(() => {
-  const audio = new Audio('./song.mp3'); // เปลี่ยนชื่อไฟล์ใน repo เป็น song.mp3 จะชัวร์สุด
-  audio.loop = true;
-  audio.volume = 0.4;
+  .rkl-np-wrap {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 9999;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #f4f4f6;
+  }
 
-  const statusEl = document.getElementById('npStatus');
-  const playBtn = document.getElementById('npPlayBtn');
-  const muteBtn = document.getElementById('npMuteBtn');
+  /* แถบย่อ (Collapsed Pill) */
+  .rkl-np-pill {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 14px 8px 8px;
+    border-radius: 999px;
+    background: rgba(18, 18, 22, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    cursor: pointer;
+    user-select: none;
+  }
+  .rkl-np-wrap.is-open .rkl-np-pill {
+    display: none;
+  }
 
-  const refresh = () => {
-    playBtn.textContent = audio.paused ? 'Play' : 'Pause';
-    muteBtn.textContent = audio.muted ? 'Unmute' : 'Mute';
-  };
+  .rkl-np-thumb {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #23232a;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    flex-shrink: 0;
+  }
+  .rkl-np-pill-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    max-width: 190px;
+    line-height: 1.2;
+  }
+  .rkl-np-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.65);
+    text-transform: uppercase;
+  }
+  .rkl-np-pill-title {
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 
-  playBtn.addEventListener('click', async () => {
-    try {
-      if (audio.paused) await audio.play();
-      else audio.pause();
-    } catch (e) {
-      statusEl.textContent = 'Play blocked / error';
-      console.error(e);
-    }
-    refresh();
-  });
+  .rkl-np-eq {
+    display: flex;
+    align-items: flex-end;
+    gap: 2.5px;
+    height: 16px;
+    margin-left: 4px;
+  }
+  .rkl-np-eq span {
+    width: 3px;
+    height: 5px;
+    border-radius: 2px;
+    background: #ffffff;
+    opacity: 0.45;
+  }
+  .rkl-np-wrap.is-playing .rkl-np-eq span {
+    opacity: 1;
+    animation: rklEq 0.85s infinite ease-in-out;
+  }
+  .rkl-np-eq span:nth-child(2) { animation-delay: 0.15s; }
+  .rkl-np-eq span:nth-child(3) { animation-delay: 0.3s; }
+  .rkl-np-eq span:nth-child(4) { animation-delay: 0.45s; }
+  @keyframes rklEq {
+    0%, 100% { height: 4px; }
+    50% { height: 16px; }
+  }
 
-  muteBtn.addEventListener('click', () => {
-    audio.muted = !audio.muted;
-    refresh();
-  });
+  .rkl-np-chevron {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 12px;
+  }
 
-  audio.addEventListener('error', () => {
-    statusEl.textContent = '404 / Load failed';
-    console.error('Audio load error:', audio.src);
-  });
+  /* แผงขยาย (Expanded Card) */
+  .rkl-np-card {
+    display: none;
+    width: 310px;
+    padding: 18px 18px 16px;
+    border-radius: 22px;
+    background: rgba(16, 16, 20, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72);
+  }
+  .rkl-np-wrap.is-open .rkl-np-card {
+    display: block;
+  }
 
-  refresh();
-})();
+  .rkl-np-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .rkl-np-state {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: rgba(255, 255, 255, 0.72);
+    text-transform: uppercase;
+  }
+  .rkl-np-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #71717a;
+  }
+  .rkl-np-wrap.is-playing .rkl-np-dot {
+    background: #ffffff;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+  }
+
+  .rkl-np-collapse {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    cursor: pointer;
+    font-size: 13px;
+  }
+
+  .rkl-np-track {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .rkl-np-cover {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #23232a;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    flex-shrink: 0;
+  }
+  .rkl-np-track-meta {
+    min-width: 0;
+  }
+  .rkl-np-title {
+    font-size: 15px;
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .rkl-np-sub {
+    margin-top: 4px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.58);
+    text-transform: uppercase;
+  }
+
+  .rkl-np-seek-row {
+    margin-bottom: 1
 </script>
 </body>
 </html>
