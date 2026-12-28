@@ -1685,58 +1685,51 @@
     }, 80);
   });
 })();
-</script>
-    <div id="yt-player-wrap" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;bottom:0;right:0;">
-  <div id="yt-player"></div>
-</div>
-
-<div class="music-widget" id="musicWidget">
-  <div class="music-cover-wrap" onclick="togglePlay()">
-    <img src="https://i.ytimg.com/vi/48mkC5vnCtI/hqdefault.jpg" alt="Cover" class="music-cover" id="musicCover">
-    <div class="music-play-icon" id="playIcon">▶</div>
-  </div>
-
-  <div class="music-info" onclick="togglePlay()">
-    <div class="music-status" id="musicStatus">LOADING YT...</div>
-    <div class="music-title">P9d - Me Against Everybody</div>
-  </div>
-
-  <button class="music-toggle-btn" onclick="toggleMute()" title="ปิด/เปิดเสียง" id="muteBtn">🔊</button>
-</div>
-
-<style>
-  #musicWidget.music-widget {
-    position: fixed !important;
-    bottom: 24px !important;
-    right: 24px !important;
-    z-index: 2147483647 !important;
-    display: flex !important;
-    align-items: center;
-    gap: 12px;
-    padding: 8px 16px 8px 8px;
-    background: rgba(18, 18, 22, 0.92);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 999px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.65);
-    color: #fff;
-    font-family: system-ui, -apple-system, sans-serif;
-  }
-  .music-cover-wrap { position: relative; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; cursor: pointer; flex-shrink: 0; }
-  .music-cover { width: 100%; height: 100%; object-fit: cover; }
-  .music-cover.spinning { animation: ytSpin 12s linear infinite; }
-  @keyframes ytSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-  .music-play-icon { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.45); font-size: 14px; }
-  .music-info { display: flex; flex-direction: column; max-width: 185px; cursor: pointer; }
-  .music-status { font-size: 10px; letter-spacing: 1px; color: #b5b5be; font-weight: 600; }
-  .music-title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .music-toggle-btn { background: none; border: none; color: #fff; font-size: 16px; cursor: pointer; }
-</style>
-
 <script>
 (function () {
   const VIDEO_ID = '48mkC5vnCtI';
-  let player = null, isReady = false, isPlaying = false, isMuted = false;
+  let player = null, isReady = false, isPlaying = false, isMuted = true;
+  let unlockedByUser = false;
+
+  function updateUI(playing) {
+    const playIcon = document.getElementById('playIcon');
+    const musicStatus = document.getElementById('musicStatus');
+    const musicCover = document.getElementById('musicCover');
+    const muteBtn = document.getElementById('muteBtn');
+
+    if (playIcon) playIcon.textContent = playing ? '❚❚' : '▶';
+    if (musicCover) musicCover.classList.toggle('spinning', playing);
+    if (muteBtn) muteBtn.textContent = isMuted ? '🔇' : '🔊';
+
+    if (musicStatus) {
+      if (!playing) musicStatus.textContent = 'PAUSE PLAYING';
+      else musicStatus.textContent = isMuted ? 'MUTED (CLICK)' : 'NOW PLAYING';
+    }
+  }
+
+  function tryAutoplay() {
+    if (!isReady || !player) return;
+    // พยายามเล่นแบบปิดเสียงก่อนเพื่อให้เบราว์เซอร์ยอมให้รันเอง
+    player.mute();
+    isMuted = true;
+    player.playVideo();
+  }
+
+  function unlockAudioOnFirstInteraction() {
+    if (unlockedByUser) return;
+    unlockedByUser = true;
+    if (isReady && player) {
+      player.unMute();
+      player.setVolume(40);
+      isMuted = false;
+      player.playVideo();
+      updateUI(true);
+    }
+  }
+
+  ['pointerdown', 'keydown', 'touchstart'].forEach((evt) => {
+    window.addEventListener(evt, unlockAudioOnFirstInteraction, { once: true, passive: true });
+  });
 
   const prevReady = window.onYouTubeIframeAPIReady;
   window.onYouTubeIframeAPIReady = function () {
@@ -1745,21 +1738,27 @@
       height: '1',
       width: '1',
       videoId: VIDEO_ID,
-      playerVars: { autoplay: 0, loop: 1, playlist: VIDEO_ID, controls: 0, rel: 0 },
+      playerVars: {
+        autoplay: 1,
+        mute: 1,
+        loop: 1,
+        playlist: VIDEO_ID,
+        controls: 0,
+        rel: 0
+      },
       events: {
         onReady: () => {
           isReady = true;
           player.setVolume(40);
-          document.getElementById('musicStatus').textContent = 'CLICK TO PLAY';
+          tryAutoplay();
         },
         onError: () => {
-          document.getElementById('musicStatus').textContent = 'EMBED BLOCKED';
+          const st = document.getElementById('musicStatus');
+          if (st) st.textContent = 'EMBED BLOCKED';
         },
         onStateChange: (e) => {
           isPlaying = (e.data === YT.PlayerState.PLAYING);
-          document.getElementById('playIcon').textContent = isPlaying ? '❚❚' : '▶';
-          document.getElementById('musicStatus').textContent = isPlaying ? 'NOW PLAYING' : 'PAUSE PLAYING';
-          document.getElementById('musicCover').classList.toggle('spinning', isPlaying);
+          updateUI(isPlaying);
         }
       }
     });
@@ -1769,7 +1768,7 @@
     const s = document.createElement('script');
     s.src = 'https://www.youtube.com/iframe_api';
     document.head.appendChild(s);
-  } else if (window.YT.Player) {
+  } else if (window.YT && window.YT.Player) {
     window.onYouTubeIframeAPIReady();
   }
 
@@ -1778,14 +1777,26 @@
       window.open('https://youtu.be/' + VIDEO_ID, '_blank', 'noopener');
       return;
     }
-    isPlaying ? player.pauseVideo() : player.playVideo();
+    if (isPlaying) {
+      player.pauseVideo();
+    } else {
+      player.unMute();
+      player.setVolume(40);
+      isMuted = false;
+      player.playVideo();
+    }
   };
 
   window.toggleMute = function () {
     if (!isReady || !player) return;
     isMuted = !isMuted;
-    isMuted ? player.mute() : player.unMute();
-    document.getElementById('muteBtn').textContent = isMuted ? '🔇' : '🔊';
+    if (isMuted) {
+      player.mute();
+    } else {
+      player.unMute();
+      player.setVolume(40);
+    }
+    updateUI(isPlaying);
   };
 })();
 </script>
