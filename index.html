@@ -1652,112 +1652,81 @@
             syncActorUi();
         }
 </script>
-<script>
-(function () {
-  const ROOM = "rkl-dumb-family";
-  const CFG = {
-    apiKey: "AIzaSyD8QkD2syvvXRGaWQcyB0JMH6wVwKs1V30",
-    authDomain: "rkl-scoreboard.firebaseapp.com",
-    databaseURL: "https://rkl-scoreboard-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "rkl-scoreboard",
-    storageBucket: "rkl-scoreboard.firebasestorage.app",
-    messagingSenderId: "998827175901",
-    appId: "1:998827175901:web:ebdd82f3dabf559dbc9034",
-    measurementId: "G-WJYM8DJFMZ"
-  };
-
-  try {
-    if (typeof STORAGE_KEYS !== "undefined" && STORAGE_KEYS.firebase && typeof saveJson === "function") {
-      const cur = localStorage.getItem(STORAGE_KEYS.firebase);
-      if (!cur || !cur.includes("apiKey")) {
-        saveJson(STORAGE_KEYS.firebase, { config: CFG, room: ROOM });
-      }
-    }
-  } catch (_) {}
-
-  document.addEventListener("click", function (e) {
-    if (!e.target.closest("#openFirebaseBtn, [data-open-firebase], button")) return;
-    setTimeout(function () {
-      const r = document.getElementById("firebaseRoomInput");
-      const c = document.getElementById("firebaseConfigInput");
-      if (r && (!r.value.trim() || r.value.trim() === "run-king-dumb-family")) r.value = ROOM;
-      if (c && !c.value.trim()) c.value = JSON.stringify(CFG, null, 2);
-    }, 80);
-  });
-})();
-<div id="musicWidget" class="rkl-music-widget">
-  <button type="button" class="rkl-cover-btn" onclick="window.rklTogglePlay && window.rklTogglePlay()" aria-label="Play or pause">
-    <img id="musicCover" src="https://i.ytimg.com/vi/48mkC5vnCtI/hqdefault.jpg" alt="Cover">
-    <span id="playIcon">▶</span>
-  </button>
-  <div class="rkl-info" onclick="window.rklTogglePlay && window.rklTogglePlay()">
-    <div id="musicStatus" class="rkl-status">LOADING...</div>
-    <div class="rkl-title">P9d - Me Against Everybody</div>
-  </div>
-  <button id="muteBtn" type="button" class="rkl-mute-btn" onclick="window.rklToggleMute && window.rklToggleMute()" aria-label="Mute">🔊</button>
-</div>
-
-<div id="yt-player-wrap" style="position:fixed;width:240px;height:135px;bottom:84px;right:24px;opacity:0.01;pointer-events:none;z-index:2147483646;">
+<div id="yt-player-wrap" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;bottom:0;right:0;">
   <div id="yt-player"></div>
 </div>
 
+<div class="music-widget" id="musicWidget">
+  <div class="music-cover-wrap" onclick="togglePlay()">
+    <img src="https://i.ytimg.com/vi/48mkC5vnCtI/hqdefault.jpg" alt="Cover" class="music-cover" id="musicCover">
+    <div class="music-play-icon" id="playIcon">▶</div>
+  </div>
+
+  <div class="music-info" onclick="togglePlay()">
+    <div class="music-status" id="musicStatus">LOADING YT...</div>
+    <div class="music-title">P9d - Me Against Everybody</div>
+  </div>
+
+  <button class="music-toggle-btn" onclick="toggleMute()" title="ปิด/เปิดเสียง" id="muteBtn">🔊</button>
+</div>
+
 <style>
-  .rkl-music-widget{position:fixed;bottom:24px;right:24px;z-index:2147483647;display:flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;background:rgba(18,18,22,.92);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18);border-radius:999px;box-shadow:0 8px 32px rgba(0,0,0,.6);color:#fff;font-family:system-ui,-apple-system,sans-serif}
-  .rkl-cover-btn{position:relative;width:44px;height:44px;border-radius:999px;overflow:hidden;border:1px solid rgba(255,255,255,.25);padding:0;background:#000;cursor:pointer;flex-shrink:0}
-  .rkl-cover-btn img{width:100%;height:100%;object-fit:cover;display:block}
-  .rkl-cover-btn img.spinning{animation:rklSpin 12s linear infinite}
-  @keyframes rklSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-  .rkl-cover-btn span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45);color:#fff;font-size:13px}
-  .rkl-info{max-width:185px;cursor:pointer}
-  .rkl-status{font-size:10px;letter-spacing:1px;color:#b5b5be;font-weight:700}
-  .rkl-title{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .rkl-mute-btn{background:none;border:none;color:#fff;font-size:16px;cursor:pointer;padding:4px}
+  #musicWidget.music-widget {
+    position: fixed !important;
+    bottom: 24px !important;
+    right: 24px !important;
+    z-index: 2147483647 !important;
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px 8px 8px;
+    background: rgba(18, 18, 22, 0.92);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.65);
+    color: #fff;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .music-cover-wrap { position: relative; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; cursor: pointer; flex-shrink: 0; }
+  .music-cover { width: 100%; height: 100%; object-fit: cover; }
+  .music-cover.spinning { animation: ytSpin 12s linear infinite; }
+  @keyframes ytSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .music-play-icon { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.45); font-size: 14px; }
+  .music-info { display: flex; flex-direction: column; max-width: 185px; cursor: pointer; }
+  .music-status { font-size: 10px; letter-spacing: 1px; color: #b5b5be; font-weight: 600; }
+  .music-title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .music-toggle-btn { background: none; border: none; color: #fff; font-size: 16px; cursor: pointer; }
 </style>
 
 <script>
-(() => {
+(function () {
   const VIDEO_ID = '48mkC5vnCtI';
-  let player = null, ready = false, playing = false, muted = true, unlocked = false;
+  let player = null, isReady = false, isPlaying = false, isMuted = false;
 
-  const setStatus = (t) => { const el = document.getElementById('musicStatus'); if (el) el.textContent = t; };
-  const sync = () => {
-    const icon = document.getElementById('playIcon');
-    const cover = document.getElementById('musicCover');
-    const muteBtn = document.getElementById('muteBtn');
-    if (icon) icon.textContent = playing ? '❚❚' : '▶';
-    if (cover) cover.classList.toggle('spinning', playing);
-    if (muteBtn) muteBtn.textContent = muted ? '🔇' : '🔊';
-    if (!playing) setStatus(ready ? 'CLICK TO PLAY' : 'LOADING...');
-    else setStatus(muted ? 'MUTED (CLICK)' : 'NOW PLAYING');
-  };
-
-  const tryMutedPlay = () => {
-    if (!ready || !player) return;
-    muted = true;
-    player.mute();
-    player.playVideo();
-  };
-
-  const onFirstGesture = () => {
-    if (unlocked || !ready || !player) return;
-    unlocked = true;
-    player.playVideo();
-    setTimeout(() => { player.unMute(); player.setVolume(40); muted = false; sync(); }, 150);
-  };
-  ['pointerdown', 'keydown', 'touchstart'].forEach((ev) =>
-    document.addEventListener(ev, onFirstGesture, { once: true, capture: true })
-  );
-
-  const prev = window.onYouTubeIframeAPIReady;
-  window.onYouTubeIframeAPIReady = () => {
-    if (typeof prev === 'function') prev();
+  const prevReady = window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady = function () {
+    if (typeof prevReady === 'function') prevReady();
     player = new YT.Player('yt-player', {
-      width: '240', height: '135', videoId: VIDEO_ID,
-      playerVars: { autoplay: 1, mute: 1, loop: 1, playlist: VIDEO_ID, controls: 0, playsinline: 1, rel: 0 },
+      height: '1',
+      width: '1',
+      videoId: VIDEO_ID,
+      playerVars: { autoplay: 0, loop: 1, playlist: VIDEO_ID, controls: 0, rel: 0 },
       events: {
-        onReady: () => { ready = true; player.setVolume(40); tryMutedPlay(); sync(); },
-        onError: (e) => { setStatus('YT ERR ' + e.data); },
-        onStateChange: (e) => { playing = (e.data === YT.PlayerState.PLAYING); sync(); }
+        onReady: () => {
+          isReady = true;
+          player.setVolume(40);
+          document.getElementById('musicStatus').textContent = 'CLICK TO PLAY';
+        },
+        onError: () => {
+          document.getElementById('musicStatus').textContent = 'EMBED BLOCKED';
+        },
+        onStateChange: (e) => {
+          isPlaying = (e.data === YT.PlayerState.PLAYING);
+          document.getElementById('playIcon').textContent = isPlaying ? '❚❚' : '▶';
+          document.getElementById('musicStatus').textContent = isPlaying ? 'NOW PLAYING' : 'PAUSE PLAYING';
+          document.getElementById('musicCover').classList.toggle('spinning', isPlaying);
+        }
       }
     });
   };
@@ -1770,16 +1739,19 @@
     window.onYouTubeIframeAPIReady();
   }
 
-  window.rklTogglePlay = () => {
-    if (!ready || !player) return window.open('https://youtu.be/' + VIDEO_ID, '_blank', 'noopener');
-    if (playing) return player.pauseVideo();
-    unlocked = true; player.playVideo(); player.unMute(); player.setVolume(40); muted = false; sync();
+  window.togglePlay = function () {
+    if (!isReady || !player) {
+      window.open('https://youtu.be/' + VIDEO_ID, '_blank', 'noopener');
+      return;
+    }
+    isPlaying ? player.pauseVideo() : player.playVideo();
   };
-  window.rklToggleMute = () => {
-    if (!ready || !player) return;
-    muted = !muted;
-    muted ? player.mute() : (player.unMute(), player.setVolume(40));
-    sync();
+
+  window.toggleMute = function () {
+    if (!isReady || !player) return;
+    isMuted = !isMuted;
+    isMuted ? player.mute() : player.unMute();
+    document.getElementById('muteBtn').textContent = isMuted ? '🔇' : '🔊';
   };
 })();
 </script>
