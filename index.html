@@ -1653,188 +1653,162 @@
         }
 </script>
 <style>
-  .rkl-np-wrap {
-    position: fixed;
-    right: 20px;
-    bottom: 20px;
-    z-index: 9999;
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    color: #f4f4f6;
+  .rkl-np-wrap{position:fixed;right:20px;bottom:20px;z-index:9999;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#f4f4f6}
+  .rkl-np-pill{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border-radius:999px;background:rgba(18,18,22,.94);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(12px);box-shadow:0 14px 36px rgba(0,0,0,.55);cursor:pointer;user-select:none}
+  .rkl-np-wrap.is-open .rkl-np-pill{display:none}
+  .rkl-np-thumb,.rkl-np-cover{border-radius:50%;object-fit:cover;background:#23232a;border:1px solid rgba(255,255,255,.14);flex-shrink:0}
+  .rkl-np-thumb{width:40px;height:40px}
+  .rkl-np-pill-meta{display:flex;flex-direction:column;min-width:0;max-width:190px;line-height:1.2}
+  .rkl-np-tag{font-size:10px;font-weight:700;letter-spacing:.14em;color:rgba(255,255,255,.65);text-transform:uppercase}
+  .rkl-np-pill-title{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rkl-np-eq{display:flex;align-items:flex-end;gap:2.5px;height:16px;margin-left:4px}
+  .rkl-np-eq span{width:3px;height:5px;border-radius:2px;background:#fff;opacity:.45}
+  .rkl-np-wrap.is-playing .rkl-np-eq span{opacity:1;animation:rklEq .85s infinite ease-in-out}
+  .rkl-np-eq span:nth-child(2){animation-delay:.15s}.rkl-np-eq span:nth-child(3){animation-delay:.3s}.rkl-np-eq span:nth-child(4){animation-delay:.45s}
+  @keyframes rklEq{0%,100%{height:4px}50%{height:16px}}
+  .rkl-np-chevron{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:rgba(255,255,255,.8);font-size:12px}
+  .rkl-np-card{display:none;width:310px;padding:18px 18px 16px;border-radius:22px;background:rgba(16,16,20,.96);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(16px);box-shadow:0 22px 54px rgba(0,0,0,.72)}
+  .rkl-np-wrap.is-open .rkl-np-card{display:block}
+  .rkl-np-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .rkl-np-state{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.16em;color:rgba(255,255,255,.72);text-transform:uppercase}
+  .rkl-np-dot{width:7px;height:7px;border-radius:50%;background:#71717a}
+  .rkl-np-wrap.is-playing .rkl-np-dot{background:#fff;box-shadow:0 0 10px rgba(255,255,255,.7)}
+  .rkl-np-collapse{width:32px;height:32px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;font-size:13px}
+  .rkl-np-track{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .rkl-np-cover{width:58px;height:58px}
+  .rkl-np-track-meta{min-width:0}
+  .rkl-np-title{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rkl-np-sub{margin-top:4px;font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.58);text-transform:uppercase}
+  .rkl-np-seek-row{margin-bottom:16px}
+  .rkl-np-range{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:999px;background:rgba(255,255,255,.22);outline:none;cursor:pointer}
+  .rkl-np-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;cursor:pointer}
+  .rkl-np-times{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.65)}
+  .rkl-np-controls{display:flex;align-items:center;justify-content:center;gap:22px;margin-bottom:18px}
+  .rkl-np-btn{border:0;background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center}
+  .rkl-np-btn.side{width:36px;height:36px;border-radius:50%;opacity:.85;font-size:15px}
+  .rkl-np-btn.play{width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);font-size:18px}
+  .rkl-np-vol{display:flex;align-items:center;gap:10px}
+  .rkl-np-vol-icon{background:transparent;border:0;color:rgba(255,255,255,.82);cursor:pointer;font-size:14px;padding:0}
+  .rkl-np-vol-pct{min-width:36px;text-align:right;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.8)}
+</style>
+
+<div id="rklNpWrap" class="rkl-np-wrap" aria-label="เครื่องเล่นเพลง">
+  <div id="rklNpPill" class="rkl-np-pill" title="คลิกเพื่อเปิดแผงควบคุมเพลง">
+    <img id="rklNpThumb" class="rkl-np-thumb" src="" alt="" onerror="this.style.display='none'">
+    <div class="rkl-np-pill-meta">
+      <span id="rklNpPillTag" class="rkl-np-tag">NOW PLAYING</span>
+      <span id="rklNpPillTitle" class="rkl-np-pill-title">P9d - Me Against Everybody</span>
+    </div>
+    <div class="rkl-np-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <span class="rkl-np-chevron">^</span>
+  </div>
+  <div id="rklNpCard" class="rkl-np-card">
+    <div class="rkl-np-top">
+      <div class="rkl-np-state"><span class="rkl-np-dot"></span><span id="rklNpStateText">NOW PLAYING</span></div>
+      <button id="rklNpCollapse" class="rkl-np-collapse" type="button" title="ย่อแผง">v</button>
+    </div>
+    <div class="rkl-np-track">
+      <img id="rklNpCover" class="rkl-np-cover" src="" alt="" onerror="this.style.display='none'">
+      <div class="rkl-np-track-meta">
+        <div id="rklNpTitle" class="rkl-np-title">P9d - Me Against Everybody</div>
+        <div id="rklNpSub" class="rkl-np-sub">STANDARD</div>
+      </div>
+    </div>
+    <div class="rkl-np-seek-row">
+      <input id="rklNpSeek" class="rkl-np-range" type="range" min="0" max="100" value="0" step="0.1">
+      <div class="rkl-np-times"><span id="rklNpCur">0:00</span><span id="rklNpDur">0:00</span></div>
+    </div>
+    <div class="rkl-np-controls">
+      <button id="rklNpPrev" class="rkl-np-btn side" type="button" title="เพลงก่อนหน้า">|&lt;</button>
+      <button id="rklNpPlay" class="rkl-np-btn play" type="button" title="เล่น / หยุด">&gt;</button>
+      <button id="rklNpNext" class="rkl-np-btn side" type="button" title="เพลงถัดไป">&gt;|</button>
+    </div>
+    <div class="rkl-np-vol">
+      <button id="rklNpMute" class="rkl-np-vol-icon" type="button" title="ปิด/เปิดเสียง">VOL</button>
+      <input id="rklNpVolRange" class="rkl-np-range" type="range" min="0" max="100" value="20">
+      <span id="rklNpVolPct" class="rkl-np-vol-pct">20%</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const TRACKS = [{ title: "P9d - Me Against Everybody", sub: "STANDARD", src: "./song.mp3", cover: "" }];
+  const audio = new Audio();
+  audio.preload = "metadata";
+  audio.volume = 0.2;
+
+  const wrap = document.getElementById("rklNpWrap");
+  const pill = document.getElementById("rklNpPill");
+  const collapseBtn = document.getElementById("rklNpCollapse");
+  const thumb = document.getElementById("rklNpThumb");
+  const cover = document.getElementById("rklNpCover");
+  const pillTag = document.getElementById("rklNpPillTag");
+  const pillTitle = document.getElementById("rklNpPillTitle");
+  const stateText = document.getElementById("rklNpStateText");
+  const titleEl = document.getElementById("rklNpTitle");
+  const subEl = document.getElementById("rklNpSub");
+  const seekEl = document.getElementById("rklNpSeek");
+  const curEl = document.getElementById("rklNpCur");
+  const durEl = document.getElementById("rklNpDur");
+  const playBtn = document.getElementById("rklNpPlay");
+  const prevBtn = document.getElementById("rklNpPrev");
+  const nextBtn = document.getElementById("rklNpNext");
+  const muteBtn = document.getElementById("rklNpMute");
+  const volRange = document.getElementById("rklNpVolRange");
+  const volPct = document.getElementById("rklNpVolPct");
+
+  let index = 0, seeking = false;
+  const fmt = (s) => Number.isFinite(s) && s >= 0 ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "0:00";
+
+  function loadTrack(i, autoplay = false) {
+    index = (i + TRACKS.length) % TRACKS.length;
+    const t = TRACKS[index];
+    audio.src = t.src;
+    titleEl.textContent = pillTitle.textContent = t.title;
+    subEl.textContent = t.sub || "STANDARD";
+    thumb.style.display = cover.style.display = t.cover ? "" : "none";
+    if (t.cover) thumb.src = cover.src = t.cover;
+    seekEl.value = 0; curEl.textContent = durEl.textContent = "0:00";
+    if (autoplay) audio.play().catch(() => {});
+    sync();
   }
 
-  /* แถบย่อ (Collapsed Pill) */
-  .rkl-np-pill {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 8px 14px 8px 8px;
-    border-radius: 999px;
-    background: rgba(18, 18, 22, 0.94);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
-    cursor: pointer;
-    user-select: none;
-  }
-  .rkl-np-wrap.is-open .rkl-np-pill {
-    display: none;
+  function sync() {
+    const playing = !audio.paused;
+    wrap.classList.toggle("is-playing", playing);
+    playBtn.innerHTML = playing ? "II" : "&gt;";
+    stateText.textContent = pillTag.textContent = playing ? "PAUSE PLAYING" : "NOW PLAYING";
+    const pct = audio.muted ? 0 : Math.round(audio.volume * 100);
+    volRange.value = pct; volPct.textContent = `${pct}%`;
+    muteBtn.textContent = audio.muted || pct === 0 ? "MUTE" : "VOL";
   }
 
-  .rkl-np-thumb {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    object-fit: cover;
-    background: #23232a;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    flex-shrink: 0;
-  }
-  .rkl-np-pill-meta {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    max-width: 190px;
-    line-height: 1.2;
-  }
-  .rkl-np-tag {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: rgba(255, 255, 255, 0.65);
-    text-transform: uppercase;
-  }
-  .rkl-np-pill-title {
-    font-size: 13px;
-    font-weight: 700;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+  window.togglePlay = () => { if (audio.paused) audio.play().catch(() => {}); else audio.pause(); sync(); };
+  window.toggleMute = () => { audio.muted = !audio.muted; sync(); };
 
-  .rkl-np-eq {
-    display: flex;
-    align-items: flex-end;
-    gap: 2.5px;
-    height: 16px;
-    margin-left: 4px;
-  }
-  .rkl-np-eq span {
-    width: 3px;
-    height: 5px;
-    border-radius: 2px;
-    background: #ffffff;
-    opacity: 0.45;
-  }
-  .rkl-np-wrap.is-playing .rkl-np-eq span {
-    opacity: 1;
-    animation: rklEq 0.85s infinite ease-in-out;
-  }
-  .rkl-np-eq span:nth-child(2) { animation-delay: 0.15s; }
-  .rkl-np-eq span:nth-child(3) { animation-delay: 0.3s; }
-  .rkl-np-eq span:nth-child(4) { animation-delay: 0.45s; }
-  @keyframes rklEq {
-    0%, 100% { height: 4px; }
-    50% { height: 16px; }
-  }
+  pill.addEventListener("click", () => wrap.classList.add("is-open"));
+  collapseBtn.addEventListener("click", () => wrap.classList.remove("is-open"));
+  playBtn.addEventListener("click", () => window.togglePlay());
+  prevBtn.addEventListener("click", () => loadTrack(index - 1, !audio.paused));
+  nextBtn.addEventListener("click", () => loadTrack(index + 1, !audio.paused));
+  muteBtn.addEventListener("click", () => window.toggleMute());
+  volRange.addEventListener("input", () => { const v = Number(volRange.value) / 100; audio.muted = v === 0; audio.volume = v; sync(); });
 
-  .rkl-np-chevron {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    color: rgba(255, 255, 255, 0.8);
-    font-size: 12px;
-  }
+  seekEl.addEventListener("pointerdown", () => { seeking = true; });
+  seekEl.addEventListener("input", () => { if (audio.duration) curEl.textContent = fmt((Number(seekEl.value) / 100) * audio.duration); });
+  const commitSeek = () => { if (audio.duration) audio.currentTime = (Number(seekEl.value) / 100) * audio.duration; seeking = false; };
+  seekEl.addEventListener("change", commitSeek);
+  seekEl.addEventListener("pointerup", commitSeek);
 
-  /* แผงขยาย (Expanded Card) */
-  .rkl-np-card {
-    display: none;
-    width: 310px;
-    padding: 18px 18px 16px;
-    border-radius: 22px;
-    background: rgba(16, 16, 20, 0.96);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    backdrop-filter: blur(16px);
-    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72);
-  }
-  .rkl-np-wrap.is-open .rkl-np-card {
-    display: block;
-  }
+  audio.addEventListener("loadedmetadata", () => { durEl.textContent = fmt(audio.duration); });
+  audio.addEventListener("timeupdate", () => { if (!seeking && audio.duration) { seekEl.value = (audio.currentTime / audio.duration) * 100; curEl.textContent = fmt(audio.currentTime); } });
+  audio.addEventListener("ended", () => { if (TRACKS.length > 1) loadTrack(index + 1, true); else { audio.currentTime = 0; audio.play().catch(() => {}); } });
+  ["play", "pause", "volumechange"].forEach((ev) => audio.addEventListener(ev, sync));
+  audio.addEventListener("error", () => { stateText.textContent = pillTag.textContent = "AUDIO ERROR"; });
 
-  .rkl-np-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 16px;
-  }
-  .rkl-np-state {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    color: rgba(255, 255, 255, 0.72);
-    text-transform: uppercase;
-  }
-  .rkl-np-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #71717a;
-  }
-  .rkl-np-wrap.is-playing .rkl-np-dot {
-    background: #ffffff;
-    box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
-  }
-
-  .rkl-np-collapse {
-    width: 32px;
-    height: 32px;
-    border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background: rgba(255, 255, 255, 0.06);
-    color: #fff;
-    cursor: pointer;
-    font-size: 13px;
-  }
-
-  .rkl-np-track {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 18px;
-  }
-  .rkl-np-cover {
-    width: 58px;
-    height: 58px;
-    border-radius: 50%;
-    object-fit: cover;
-    background: #23232a;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    flex-shrink: 0;
-  }
-  .rkl-np-track-meta {
-    min-width: 0;
-  }
-  .rkl-np-title {
-    font-size: 15px;
-    font-weight: 800;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .rkl-np-sub {
-    margin-top: 4px;
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    color: rgba(255, 255, 255, 0.58);
-    text-transform: uppercase;
-  }
-
-  .rkl-np-seek-row {
-    margin-bottom: 1
+  loadTrack(0, false);
+})();
 </script>
 </body>
 </html>
