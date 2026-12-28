@@ -1651,30 +1651,39 @@
             console.error('Boot error guarded:', bootErr);
             syncActorUi();
         }
-            </script>
-    <script>
+<script>
 (function () {
-  const DEFAULT_FIREBASE = {
-    room: "rkl-dumb-family",
-    config: {
-      apiKey: "AIzaSyD8QkD2syvvXRGaWQcyB0JMH6wVwKs1V30",
-      authDomain: "rkl-scoreboard.firebaseapp.com",
-      databaseURL: "https://rkl-scoreboard-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "rkl-scoreboard",
-      storageBucket: "rkl-scoreboard.firebasestorage.app",
-      messagingSenderId: "998827175901",
-      appId: "1:998827175901:web:ebdd82f3dabf559dbc9034",
-      measurementId: "G-WJYM8DJFMZ"
-    }
+  const ROOM = "rkl-dumb-family";
+  const CFG = {
+    apiKey: "AIzaSyD8QkD2syvvXRGaWQcyB0JMH6wVwKs1V30",
+    authDomain: "rkl-scoreboard.firebaseapp.com",
+    databaseURL: "https://rkl-scoreboard-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "rkl-scoreboard",
+    storageBucket: "rkl-scoreboard.firebasestorage.app",
+    messagingSenderId: "998827175901",
+    appId: "1:998827175901:web:ebdd82f3dabf559dbc9034",
+    measurementId: "G-WJYM8DJFMZ"
   };
 
   try {
-    const keyName = (typeof STORAGE_KEYS !== "undefined" && STORAGE_KEYS.firebase) || "rkl_firebase_v11";
-    const current = JSON.parse(localStorage.getItem(keyName) || "null");
-    if (!current || !current.config || !current.config.apiKey) {
-      localStorage.setItem(keyName, JSON.stringify(DEFAULT_FIREBASE));
+    if (typeof STORAGE_KEYS !== "undefined" && STORAGE_KEYS.firebase && typeof saveJson === "function") {
+      const cur = localStorage.getItem(STORAGE_KEYS.firebase);
+      if (!cur || !cur.includes("apiKey")) {
+        saveJson(STORAGE_KEYS.firebase, { config: CFG, room: ROOM });
+      }
     }
   } catch (_) {}
+
+  document.addEventListener("click", function (e) {
+    const btn = e.target.closest("#openFirebaseBtn, [data-open-firebase]");
+    if (!btn) return;
+    setTimeout(function () {
+      const r = document.getElementById("firebaseRoomInput");
+      const c = document.getElementById("firebaseConfigInput");
+      if (r && !r.value.trim()) r.value = ROOM;
+      if (c && !c.value.trim()) c.value = JSON.stringify(CFG, null, 2);
+    }, 50);
+  });
 })();
 </script>
 </body>
