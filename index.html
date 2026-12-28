@@ -1652,7 +1652,7 @@
             syncActorUi();
         }
 </script>
-            <script>
+<script>
 (function () {
   const ROOM = "rkl-dumb-family";
   const CFG = {
@@ -1666,17 +1666,6 @@
     measurementId: "G-WJYM8DJFMZ"
   };
 
-  function fillModal() {
-    const r = document.getElementById("firebaseRoomInput");
-    const c = document.getElementById("firebaseConfigInput");
-    if (r && (!r.value.trim() || r.value.trim() === "run-king-dumb-family")) {
-      r.value = ROOM;
-    }
-    if (c && !c.value.trim()) {
-      c.value = JSON.stringify(CFG, null, 2);
-    }
-  }
-
   try {
     if (typeof STORAGE_KEYS !== "undefined" && STORAGE_KEYS.firebase && typeof saveJson === "function") {
       const cur = localStorage.getItem(STORAGE_KEYS.firebase);
@@ -1686,9 +1675,15 @@
     }
   } catch (_) {}
 
-  const obs = new MutationObserver(fillModal);
-  obs.observe(document.body, { childList: true, subtree: true, attributes: true });
-  document.addEventListener("click", () => setTimeout(fillModal, 80));
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest("#openFirebaseBtn, [data-open-firebase], button")) return;
+    setTimeout(function () {
+      const r = document.getElementById("firebaseRoomInput");
+      const c = document.getElementById("firebaseConfigInput");
+      if (r && (!r.value.trim() || r.value.trim() === "run-king-dumb-family")) r.value = ROOM;
+      if (c && !c.value.trim()) c.value = JSON.stringify(CFG, null, 2);
+    }, 80);
+  });
 })();
 </script>
 </body>
