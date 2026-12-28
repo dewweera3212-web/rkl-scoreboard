@@ -1804,11 +1804,13 @@
   audio.addEventListener("loadedmetadata", () => { durEl.textContent = fmt(audio.duration); });
   audio.addEventListener("timeupdate", () => { if (!seeking && audio.duration) { seekEl.value = (audio.currentTime / audio.duration) * 100; curEl.textContent = fmt(audio.currentTime); } });
   audio.addEventListener("ended", () => { if (TRACKS.length > 1) loadTrack(index + 1, true); else { audio.currentTime = 0; audio.play().catch(() => {}); } });
-  ["play", "pause", "volumechange"].forEach((ev) => audio.addEventListener(ev, sync));
-  audio.addEventListener("error", () => { stateText.textContent = pillTag.textContent = "AUDIO ERROR"; });
+  audio.addEventListener("error", () => {
+    stateText.textContent = pillTag.textContent = "AUDIO ERROR";
+  });
 
   loadTrack(0, false);
 })();
 </script>
+
 </body>
 </html>
